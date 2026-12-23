@@ -143,11 +143,49 @@
       total += n;
       var grp = c[0] && c[0] !== lastGroup ? '<span class="pmeta wcat__group">' + esc(c[0]) + '</span>' : '';
       lastGroup = c[0];
-      html += '<section class="wcat"><div class="wcat__head"><h2 class="wcat__title">' + grp + esc(c[1]) + '</h2><span class="pmeta">' + n + ' ' + plural(n, 'награда', 'награды', 'наград') + '</span></div>' + inner + '</section>';
+      html += '<section class="wcat"><div class="wcat__head"><h2 class="wcat__title">' + grp + esc(c[1]) + '</h2></div>' + inner + '</section>';
     });
     list.innerHTML = html || '<p class="wempty">В этом году таких наград нет.</p>';
   }
-  function render() { renderFilters(); renderList(); }
+  /* свои выпадающие списки поверх <select>: select остаётся источником значения */
+  function dd(sel) {
+    var wrap = sel.parentNode, btn = document.createElement('button'), menu = document.createElement('ul');
+    btn.type = 'button'; btn.className = 'wsel__btn'; btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', sel.getAttribute('aria-label'));
+    sel.setAttribute('aria-hidden', 'true');
+    menu.className = 'wsel__menu'; menu.setAttribute('role', 'listbox'); menu.tabIndex = -1;
+    wrap.classList.add('is-custom'); wrap.appendChild(btn); wrap.appendChild(menu);
+    function sync() {
+      var o = sel.options[sel.selectedIndex];
+      btn.textContent = o ? o.text : '';
+      menu.innerHTML = Array.prototype.map.call(sel.options, function (op) {
+        var on = op.value === sel.value;
+        return '<li role="option" class="wsel__opt' + (on ? ' is-on' : '') + '" aria-selected="' + on + '" data-v="' + esc(op.value) + '">' + esc(op.text) + '</li>';
+      }).join('');
+    }
+    function toggle(open) {
+      wrap.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open);
+      if (open) { document.querySelectorAll('.wsel.is-open').forEach(function (w) { if (w !== wrap) w.dd.close(); }); var c = menu.querySelector('.is-on'); if (c) c.scrollIntoView({ block: 'nearest' }); }
+    }
+    btn.addEventListener('click', function () { toggle(!wrap.classList.contains('is-open')); });
+    menu.addEventListener('click', function (e) {
+      var li = e.target.closest('[data-v]'); if (!li) return;
+      toggle(false); btn.focus();
+      if (sel.value !== li.dataset.v) { sel.value = li.dataset.v; sel.dispatchEvent(new Event('change')); }
+    });
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { toggle(false); btn.focus(); return; }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      var i = Math.max(0, Math.min(sel.options.length - 1, sel.selectedIndex + (e.key === 'ArrowDown' ? 1 : -1)));
+      if (i !== sel.selectedIndex) { sel.selectedIndex = i; sel.dispatchEvent(new Event('change')); }
+    });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) toggle(false); });
+    wrap.dd = { sync: sync, close: function () { toggle(false); } };
+    sync();
+    return wrap.dd;
+  }
+  var ddYear = dd(yearsEl), ddGroup = dd(groupsEl);
+  function render() { renderFilters(); ddYear.sync(); ddGroup.sync(); renderList(); }
   function setYear(y) {
     if (!DATA[y]) return;
     state.year = y;
