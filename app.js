@@ -472,6 +472,7 @@
     { name: 'Александр Алексеев', role: 'Президент Art Directors<br>Club of Russia', bg: 'card-bg.png', frame: 'stamp-frame.png', photo: 'portrait-alekseev.png', pw: 70.817, ph: 75.714, px: 0.54, py: -0.39,
       quote: '«Победа в ADCR Awards — это не только статуэтка, но и потенциальное приглашение в профессиональное сообщество ADCR. Преимущества резидентства — закрытые мероприятия и образовательные форматы, подарки от партнёров, специальные предложения и нетворкинг с теми, кто задаёт индустриальную повестку.»' },
     { name: 'Юрьева Виолетта', role: 'СМО Natura Siberica', bg: 'card-bg-yuryeva.png', frame: 'stamp-frame-yuryeva.png', photo: 'yuryeva-184.png', pw: 114.92, ph: 86.24, px: 0.13, py: 6.56,
+      fullQuote: 'В первую очередь меня с премией «НПБК. Эффективность» связывает близость к стремлению совершенствовать отрасль. Для меня большая честь быть частью Экспертного совета премии «НПБК. Эффективность». Это не просто конкурс, а одно из ключевых направлений для развития маркетинга и бизнеса в России.\n\nНу и, конечно, дружба и убежденность в том, что маркетинг и реклама должны быть не только креативными, но и измеримыми, обоснованными с точки зрения бизнес-результатов.\n\nВ данной премии важны не красивые обещания и лозунги, а реальные цифры и доказанный вклад в рост компании. Это и большой экспертный состав — доказательная эффективность того, что это основа премии и её главное отличие от других отраслевых наград.\n\nИменно поэтому бренды и агентства возвращаются сюда год за годом. Это платформа для диалога на языке бизнес-показателей, где можно не только получить заслуженное признание, но и научиться у лучших, задав новый стандарт для всей отрасли.\n\nКомандам, которые сомневаются, подавать кейс или нет, я бы сказал одно: сам процесс подготовки заявки — это глубочайший аудит своей работы. Это возможность структурировать победу, понять её истинные причины и превратить успешный проект в методологию, которая будет приносить результаты снова и снова. Не упускайте шанс быть честно оцененными самыми строгими и профессиональными судьями.',
       quote: 'В первую очередь меня с премией «НПБК. Эффективность» связывает близость к стремлению совершенствовать отрасль. Для меня большая честь быть частью Экспертного совета премии «НПБК. Эффективность». Это не просто конкурс, а одно из ключевых направлений для развития маркетинга и бизнеса в России.\n\nНу и, конечно, дружба и убежденность в том, что маркетинг и реклама должны быть не только креативными, но и измеримыми, обоснованными с точки зрения бизнес-результатов. В данной премии важны не красивые обещания и лозунги, а реальные цифры и доказанный вклад в рост компании.\n\nКомандам, которые сомневаются, подавать кейс или нет, я бы сказал одно: сам процесс подготовки заявки — это глубочайший аудит своей работы. Это возможность структурировать победу, понять её истинные причины и превратить успешный проект в методологию, которая будет приносить результаты снова и снова.' },
     { name: 'Пушкина Татьяна', role: 'Бренд-директор Лента', bg: 'card-bg-pushkina.png', frame: 'stamp-frame-pushkina.png', photo: 'zhdanovich-185.png', pw: 114.55, ph: 135.80, px: 3.78, py: 30.96,
       quote: '«НПБК. Эффективность» — премия, которая выдерживает баланс в оценке результатов и новизне коммуникационных решений в основе кейсов. Участвовать — обязательно, если хотите поделиться успешными проектами и вдохновить другие бренды на новые ориентиры эффективности!' },
@@ -513,11 +514,6 @@
     step = w + gap;
     maxIdx = Math.max(0, N - perView);
     idx = clamp(idx, 0, maxIdx);
-    // у длинных цитат показываем ссылку, у коротких — нет
-    slides.forEach(function (s) {
-      var q = s.querySelector('.pc__quote'), more = s.querySelector('.pc__more');
-      if (q && more) more.hidden = q.scrollHeight <= q.clientHeight + 2;
-    });
   }
   function paint(dx) {
     track.style.transform = 'translate3d(' + (-idx * step + (dx || 0)) + 'px,0,0)';
@@ -528,9 +524,18 @@
     if (dotsEl) {
       if (dotsEl.children.length !== maxIdx + 1) {
         dotsEl.innerHTML = '';
-        for (var k = 0; k <= maxIdx; k++) { var d = document.createElement('span'); dotsEl.appendChild(d); }
+        for (var k = 0; k <= maxIdx; k++) {
+          var d = document.createElement('button');
+          d.type = 'button';
+          d.setAttribute('aria-label', 'Отзыв ' + (k + 1));
+          d.dataset.rvPage = k;
+          dotsEl.appendChild(d);
+        }
       }
-      Array.prototype.forEach.call(dotsEl.children, function (d, k) { d.classList.toggle('is-on', k === idx); });
+      Array.prototype.forEach.call(dotsEl.children, function (d, k) {
+        d.classList.toggle('is-on', k === idx);
+        d.setAttribute('aria-current', k === idx ? 'true' : 'false');
+      });
     }
     slides.forEach(function (s, i) {
       var on = i >= idx && i < idx + perView;
@@ -540,6 +545,11 @@
     });
   }
   function go(i) { idx = clamp(i, 0, maxIdx); track.classList.remove('is-drag'); paint(); }
+  var dots = document.getElementById('rvDots');
+  if (dots) dots.addEventListener('click', function (e) {
+    var button = e.target.closest('[data-rv-page]');
+    if (button) go(+button.dataset.rvPage);
+  });
   prevBtn.addEventListener('click', function () { go(idx - 1); });
   nextBtn.addEventListener('click', function () { go(idx + 1); });
   vp.addEventListener('keydown', function (e) {
@@ -574,44 +584,34 @@
 
   /* ---------- попап с полным текстом ---------- */
   var modal = null;
-  function modalWidth() {
-    var w = innerWidth, h = innerHeight;
-    return w <= 720 ? w - 24 : Math.min(1080, w - 96, (h - 110) * REF_W / 185.38);
-  }
   function renderModal(i, dir) {
-    var card = modal.card;
-    card.style.fontSize = (modalWidth() / REF_W) + 'px';
-    card.innerHTML = postcardHTML(PEOPLE[i], true);
+    var card = modal.card, P = PEOPLE[i];
+    card.innerHTML = '<img class="rv-focus__paper" src="' + R + P.bg + '" alt="">' +
+      '<div class="rv-focus__heading">' +
+        '<div class="rv-focus__portrait"><img class="rv-focus__portrait-frame" src="' + R + P.frame + '" alt="">' +
+          '<div class="rv-focus__portrait-window"><img class="rv-focus__portrait-photo" src="' + R + P.photo + '" alt="" style="--pw:' + P.pw + 'em;--ph:' + P.ph + 'em;--px:' + P.px + 'em;--py:' + P.py + 'em"></div></div>' +
+        '<div class="rv-focus__person"><h2 class="rv-focus__name" id="rvFullName">' + esc(P.name) + '</h2><p class="rv-focus__role">' + P.role + '</p></div>' +
+      '</div><div class="rv-focus__divider"></div>' +
+      '<div class="rv-focus__text" tabindex="0" aria-label="Полный текст отзыва"><p>' + esc(P.fullQuote || P.quote).replace(/\n\n/g, '</p><p>') + '</p></div>' +
+      '<button class="rv-focus__close" type="button" data-rv-close aria-label="Закрыть отзыв"><img src="assets/icon-review-close.svg" alt="" width="50" height="50"></button>';
     card.classList.remove('is-enter-next', 'is-enter-prev');
     if (dir) { void card.offsetWidth; card.classList.add(dir > 0 ? 'is-enter-next' : 'is-enter-prev'); }
     modal.i = i;
-    modal.wrap.querySelector('[data-rv-count]').textContent = pad(i + 1) + ' / ' + pad(N);
-    var body = card.querySelector('.pc__body');
-    requestAnimationFrame(function () { body.classList.toggle('is-scrollable', body.scrollHeight > body.clientHeight + 2); });
   }
   function openModal(i, trigger) {
     if (modal) return;
     var wrap = document.createElement('div');
     wrap.className = 'rv-focus';
     wrap.innerHTML = '<div class="rv-focus__backdrop" data-rv-close></div>' +
-      '<div class="rv-focus__dialog" role="dialog" aria-modal="true" aria-label="Отзыв полностью">' +
-        '<div class="pc pc--big" tabindex="0"></div>' +
-        '<div class="rv-focus__controls">' +
-          '<button type="button" class="rv-focus__nav" data-rv-step="-1" aria-label="Предыдущий отзыв">←</button>' +
-          '<span class="rv-focus__count" data-rv-count aria-live="polite"></span>' +
-          '<button type="button" class="rv-focus__nav" data-rv-step="1" aria-label="Следующий отзыв">→</button>' +
-          '<button type="button" class="rv-focus__close" data-rv-close>Закрыть ✕</button>' +
-        '</div></div>';
+      '<div class="rv-focus__dialog" role="dialog" aria-modal="true" aria-labelledby="rvFullName"><div class="rv-focus__letter"></div></div>';
     document.body.appendChild(wrap);
     document.body.classList.add('rv-lock');
-    modal = { wrap: wrap, card: wrap.querySelector('.pc'), trigger: trigger, i: i };
+    modal = { wrap: wrap, card: wrap.querySelector('.rv-focus__letter'), trigger: trigger, i: i };
     renderModal(i, 0);
     requestAnimationFrame(function () { wrap.classList.add('is-open'); });
     wrap.querySelector('.rv-focus__close').focus({ preventScroll: true });
     wrap.addEventListener('click', function (e) {
       if (e.target.closest('[data-rv-close]')) closeModal();
-      var s = e.target.closest('[data-rv-step]');
-      if (s) renderModal((modal.i + (+s.getAttribute('data-rv-step')) + N) % N, +s.getAttribute('data-rv-step'));
     });
   }
   function closeModal() {
@@ -629,8 +629,15 @@
   document.addEventListener('keydown', function (e) {
     if (!modal) return;
     if (e.key === 'Escape') closeModal();
-    else if (e.key === 'ArrowRight') renderModal((modal.i + 1) % N, 1);
-    else if (e.key === 'ArrowLeft') renderModal((modal.i - 1 + N) % N, -1);
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      var dir = e.key === 'ArrowRight' ? 1 : -1;
+      renderModal((modal.i + dir + N) % N, dir);
+      modal.wrap.querySelector('.rv-focus__close').focus({ preventScroll: true });
+    } else if (e.key === 'Tab') {
+      var text = modal.wrap.querySelector('.rv-focus__text'), close = modal.wrap.querySelector('.rv-focus__close');
+      e.preventDefault();
+      (document.activeElement === close ? text : close).focus({ preventScroll: true });
+    }
   });
 
   var rsz = 0;
@@ -638,6 +645,67 @@
   measure(); paint();
   window.addEventListener('load', function () { measure(); paint(); });
 })();
+
+(function () {
+  'use strict';
+  var mobile = window.matchMedia('(max-width: 720px)');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  ['.cases__grid', '.cats__grid'].forEach(function (selector) {
+    var grid = document.querySelector(selector);
+    if (!grid) return;
+    var cards = Array.prototype.slice.call(grid.children);
+    var progress = grid.parentElement.querySelector('.carousel-progress');
+    if (!progress) {
+      progress = document.createElement('div');
+      progress.className = 'carousel-progress';
+      progress.setAttribute('aria-label', 'Выбор категории');
+      grid.insertAdjacentElement('afterend', progress);
+    }
+    var buttons = cards.map(function (_, i) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', (selector === '.cats__grid' ? 'Категория ' : 'Кейс ') + (i + 1));
+      button.addEventListener('click', function () { go(i); });
+      progress.appendChild(button);
+      return button;
+    });
+    function index() { return Math.max(0, Math.min(cards.length - 1, Math.round(grid.scrollLeft / (cards[0].offsetWidth + (parseFloat(getComputedStyle(grid).gap) || 0))))); }
+    function paint() {
+      var active = index();
+      buttons.forEach(function (button, i) {
+        var on = i === active;
+        button.classList.toggle('is-on', on);
+        button.setAttribute('aria-current', on ? 'true' : 'false');
+      });
+    }
+    function go(i) {
+      i = Math.max(0, Math.min(cards.length - 1, i));
+      grid.scrollTo({ left: i * (cards[0].offsetWidth + (parseFloat(getComputedStyle(grid).gap) || 0)), behavior: reduce.matches ? 'instant' : 'smooth' });
+    }
+    function sync() {
+      if (mobile.matches) {
+        grid.tabIndex = 0;
+        grid.setAttribute('aria-roledescription', 'карусель');
+        grid.setAttribute('aria-label', selector === '.cats__grid' ? 'Категории и требования' : 'Кейсы победителей');
+      } else {
+        grid.removeAttribute('tabindex');
+        grid.removeAttribute('aria-roledescription');
+        grid.removeAttribute('aria-label');
+        grid.scrollLeft = 0;
+      }
+      paint();
+    }
+    grid.addEventListener('scroll', paint, { passive: true });
+    grid.addEventListener('keydown', function (e) {
+      if (!mobile.matches || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+      e.preventDefault();
+      go(index() + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    window.addEventListener('resize', sync);
+    sync();
+  });
+})();
+
 /* ============================================================ 5. Категории и требования: переворот карточек */
 (function () {
   'use strict';
@@ -656,14 +724,20 @@
       /* клик по ссылке «Подробнее» на обороте — не переворачиваем */
       if (e.target.closest && e.target.closest('.cat-card__more')) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      card._flip = true;
+      card._flip = { x: e.clientX, y: e.clientY };
+      card._swiped = false;
+    });
+    card.addEventListener('pointermove', function (e) {
+      if (!card._flip) return;
+      if (Math.abs(e.clientX - card._flip.x) > 8 || Math.abs(e.clientY - card._flip.y) > 8) card._swiped = true;
     });
     card.addEventListener('click', function (e) {
       if (e.target.closest && e.target.closest('.cat-card__more')) return;
+      if (card._swiped) { card._swiped = false; return; }
       card._flip = false;
       setFlip(card, !card.classList.contains('is-flipped'));
     });
-    card.addEventListener('pointercancel', function () { card._flip = false; });
+    card.addEventListener('pointercancel', function () { card._flip = false; card._swiped = true; });
     card.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
       if (e.target !== card) return;
@@ -693,7 +767,6 @@
     });
   }
 })();
-
 
 /* ============================================================ 6. Появление элементов при скролле */
 (function () {
