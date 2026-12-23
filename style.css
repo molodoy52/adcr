@@ -564,10 +564,14 @@ body { --hover-duration: .3s; }
   position: absolute; left: 16px; top: 16px; z-index: 1; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 9999px;
   background: var(--white); color: var(--black); line-height: 1; box-shadow: 0 2px 10px rgba(0,0,0,.18); font-size: 14px;
 }
-.case__award::before { content: ""; margin-right: 8px; border-radius: 50%; background: var(--black); width: 6px; height: 6px; }
+.case__award::before { content: ""; margin-right: 8px; border-radius: 50%; background: var(--c, #000); width: 8px; height: 8px; }
+.case__award[data-a="золото"] { --c: #C9A227; }
+.case__award[data-a="серебро"] { --c: #A8ADB3; }
+.case__award[data-a="бронза"] { --c: #A86A3D; }
 .case__nom { font: 400 12px/1.2 var(--mono); letter-spacing: .02em; color: var(--grey); }
 .case__name { font-family: var(--sans); font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
-.case__by { font-size: 14px; line-height: 1.4; color: var(--grey); }
+.case__by { font: 400 12px/1.3 var(--mono); letter-spacing: .02em; color: var(--grey); }
+.case__brand { font-size: 14px; line-height: 1.4; color: var(--grey); }
 .cases__more { margin-top: 40px; display: flex; justify-content: center; }
 .case__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); transition-duration: var(--hover-duration); transition-delay: 0s; }
 .case:hover .case__media img { transform: scale(1.03); }
@@ -591,7 +595,7 @@ body { --hover-duration: .3s; }
   .cases__grid .case { flex: 0 0 calc((100% - 22px) / 2); scroll-snap-align: start; }
   .cases__grid::-webkit-scrollbar { display: none; }
   .case__name { font-size: 28px; }
-  .case__by { font-size: 12px; }
+  .case__brand { font-size: 12px; }
   .cases__more { margin-top: 22px; }
 }
 @media (max-width: 720px) {

@@ -186,18 +186,27 @@ a.cmain__big:hover { color: var(--grey-med); }
 .faq .acc__body { padding-bottom: 32px; }
 
 /* ------------------------------------------------------------------ победители */
-.wtools { position: sticky; top: 81px; z-index: 5; padding: 16px 0; background: var(--white); border-bottom: 1px solid rgba(20, 20, 20, .1); }
-.wtools__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
-.wtools__row + .wtools__row { margin-top: 12px; }
+.wtools { position: sticky; top: 81px; z-index: 5; padding: 10px 0; background: var(--white); border-bottom: 1px solid rgba(20, 20, 20, .1); }
+/* фильтры в один ряд: год · блок · награда, лишнее прокручивается вбок */
+.wtools__row { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--pad-x)); padding: 0 var(--pad-x); }
+.wtools__row::-webkit-scrollbar { display: none; }
+.wtools__row .chips { flex: none; flex-wrap: nowrap; margin: 0; padding: 0; overflow: visible; gap: 6px; }
+.wtools__row .chips:empty { display: none; }
+.wtools__row .chip { height: 34px; padding: 0 14px; font-size: 13px; }
+.wtools__sep { flex: none; width: 1px; height: 20px; margin: 0 8px; background: rgba(20, 20, 20, .14); }
+.wtools__row .chips:empty + .wtools__sep { display: none; }
+.chip__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.chip__dot[data-a="золото"] { --c: #C9A227; } .chip__dot[data-a="серебро"] { --c: #A8ADB3; } .chip__dot[data-a="бронза"] { --c: #A86A3D; }
 .wsum { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; color: var(--grey); }
-.wcat { padding-top: 96px; }
-.wcat__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 24px; }
+.wcat { padding-top: 72px; }
+.wcat:first-child { padding-top: 56px; }
+.wcat__head { padding-bottom: 24px; }
 .wcat__title { font-family: var(--sans); font-weight: 700; font-size: 48px; line-height: 1.15; letter-spacing: -.02em; }
 .wcat__group { display: block; margin-bottom: 12px; }
 /* номинация: название слева (липнет при прокрутке), работы справа */
 .wnom { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 32px; padding: 32px 0 40px; border-top: 1px solid rgba(20, 20, 20, .14); }
 .wcat__head + .wnom { border-top-color: var(--black); }
-.wnom__title { align-self: start; position: sticky; top: 205px; font-family: var(--sans); font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
+.wnom__title { align-self: start; position: sticky; top: 160px; font-family: var(--sans); font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
 .wgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
 .wcard { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .wcard__media { position: relative; aspect-ratio: 450 / 350; overflow: hidden; background: #EDEDED; }
