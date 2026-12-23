@@ -16,7 +16,10 @@
 .psec + .psec:not(.psec--dark) { padding-top: 0; }
 
 /* шапка страницы: тёмная, заголовок и короткое описание */
-.phero { position: relative; background: var(--ink); color: var(--white); padding: 177px 0 64px; overflow: clip; }
+.phero { position: relative; z-index: 0; background: var(--ink); color: var(--white); padding: 177px 0 64px; overflow: clip; }
+/* волны — тот же шейдер, что в трендбуке на главной; слева темнее, под заголовком не мешают */
+.phero__waves { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; pointer-events: none; }
+.phero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20, 20, 20, .7) 0%, rgba(20, 20, 20, 0) 60%); pointer-events: none; }
 .phero__crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--mono); font-size: 12px; line-height: 1.2; letter-spacing: .02em; color: var(--grey-med); }
 .phero__crumbs a { transition: color var(--hover-duration) var(--ease); }
 .phero__crumbs a:hover { color: var(--white); }
@@ -92,7 +95,14 @@
 
 /* ------------------------------------------------------------------ категории и требования */
 .cpanel[hidden] { display: none; }
-.cpanel__intro { margin: 40px 0 0; max-width: 860px; font-size: 18px; line-height: 1.4; }
+.cbanner { position: relative; z-index: 0; display: flex; align-items: flex-end; gap: 32px; min-height: 240px; margin-top: 24px; padding: 40px; overflow: hidden; background: var(--ink); color: var(--white); }
+.cbanner__waves { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; pointer-events: none; }
+.cbanner__icon { flex: none; width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, .24); border-radius: 50%; }
+.cbanner__icon img { width: 44px; height: 44px; }
+.cbanner__body { max-width: 860px; }
+.cbanner__title { font-family: var(--sans); font-weight: 700; font-size: 48px; line-height: 1.1; letter-spacing: -.02em; }
+.cbanner__text { margin-top: 12px; font-size: 18px; line-height: 1.4; color: rgba(255, 255, 255, .85); }
+.cbanner + .clist { margin-top: 24px; }
 .ctabs { position: sticky; top: var(--nav-h, 81px); z-index: 5; padding: 16px 0; margin-bottom: 8px; background: var(--white); }
 .clist { margin-top: 40px; }
 .clist .acc__title { font-size: 32px; }
@@ -392,4 +402,12 @@ a.cmain__big:hover { color: var(--grey-med); }
 @media (max-width: 900px) { .jgroup .jury__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 720px) {
   .jgroup .jury__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+}
+
+@media (max-width: 720px) {
+  .cbanner { flex-direction: column; align-items: flex-start; gap: 20px; min-height: 0; padding: 24px; }
+  .cbanner__icon { width: 64px; height: 64px; }
+  .cbanner__icon img { width: 32px; height: 32px; }
+  .cbanner__title { font-size: 30px; }
+  .cbanner__text { font-size: 15px; }
 }
