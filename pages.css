@@ -93,7 +93,7 @@
 /* ------------------------------------------------------------------ категории и требования */
 .cpanel[hidden] { display: none; }
 .cpanel__intro { margin: 40px 0 0; max-width: 860px; font-size: 18px; line-height: 1.4; }
-.ctabs { position: sticky; top: 81px; z-index: 5; padding: 16px 0; margin-bottom: 8px; background: var(--white); }
+.ctabs { position: sticky; top: var(--nav-h, 81px); z-index: 5; padding: 16px 0; margin-bottom: 8px; background: var(--white); }
 .clist { margin-top: 40px; }
 .clist .acc__title { font-size: 32px; }
 .noms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -186,7 +186,7 @@ a.cmain__big:hover { color: var(--grey-med); }
 .faq .acc__body { padding-bottom: 32px; }
 
 /* ------------------------------------------------------------------ победители */
-.wtools { position: sticky; top: 81px; z-index: 5; padding: 10px 0; background: var(--white); border-bottom: 1px solid rgba(20, 20, 20, .1); }
+.wtools { position: sticky; top: var(--nav-h, 81px); z-index: 5; padding: 10px 0; background: var(--white); border-bottom: 1px solid rgba(20, 20, 20, .1); }
 /* фильтры в один ряд: год · блок · награда, лишнее прокручивается вбок */
 .wtools__row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; row-gap: 8px; }
 .wtools__row::-webkit-scrollbar { display: none; }
@@ -262,7 +262,7 @@ a.cmain__big:hover { color: var(--grey-med); }
   .phero__title { font-size: 64px; }
   .phero__row { flex-direction: column; gap: 24px; margin-top: 32px; }
   .phero__aside { justify-content: flex-start; }
-  .ctabs, .wtools { top: 73px; }
+  .ctabs, .wtools { top: var(--nav-h, 73px); }
   .clist .acc__title { font-size: 26px; }
   .acc__note { display: none; }
   .creq { grid-template-columns: minmax(0, 1fr); }
@@ -321,9 +321,9 @@ a.cmain__big:hover { color: var(--grey-med); }
   .wcat__title { font-size: 28px; }
   .wnom__title { font-size: 20px; }
   .wnom { padding: 20px 0 28px; gap: 16px; }
-  .wgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
-  .wcard__title { font-size: 15px; }
-  .wcard__brand { font-size: 12px; }
+  .wgrid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .wcard__title { font-size: 18px; }
+  .wcard__brand { font-size: 13px; }
   .wcard__award { left: 8px; top: 8px; height: 22px; padding: 0 8px; font-size: 11px; }
   .pcta { padding: 32px 24px; gap: 24px; }
   .pcta__title { font-size: 30px; }

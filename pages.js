@@ -347,3 +347,13 @@
     if (k >= 0) open(k);
   }
 })();
+
+/* высота шапки для липких панелей: на мобилке шапка ниже, чем на десктопе */
+(function () {
+  var nav = document.querySelector('.nav');
+  if (!nav) return;
+  function set() { document.documentElement.style.setProperty('--nav-h', nav.getBoundingClientRect().height + 'px'); }
+  set();
+  window.addEventListener('resize', set);
+  if (window.ResizeObserver) new ResizeObserver(set).observe(nav);
+})();
