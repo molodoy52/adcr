@@ -565,6 +565,7 @@ body { --hover-duration: .3s; }
   background: var(--white); color: var(--black); line-height: 1; box-shadow: 0 2px 10px rgba(0,0,0,.18); font-size: 14px;
 }
 .case__award::before { content: ""; margin-right: 8px; border-radius: 50%; background: var(--c, #000); width: 8px; height: 8px; }
+.case__cat { position: absolute; left: 16px; bottom: 16px; z-index: 1; max-width: calc(100% - 32px); display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 9999px; background: rgba(20, 20, 20, .82); color: #fff; font-size: 13px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .case__award[data-a="золото"] { --c: #C9A227; }
 .case__award[data-a="серебро"] { --c: #A8ADB3; }
 .case__award[data-a="бронза"] { --c: #A86A3D; }
