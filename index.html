@@ -5,10 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADCR Awards 2027 — Конкурс Клуба Арт-директоров России</title>
 <meta name="description" content="ADCR Awards — профессиональный конкурс Art Directors Club Russia. XXIII сезон 2027: старт 10 марта. Семь причин подать заявку.">
-<link rel="stylesheet" href="style.css?v=20261223-4">
+<link rel="stylesheet" href="style.css?v=202612231846">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body class="home-page">
+<!-- стрелки: контуры ← → ↗ из шрифта Inter, как в макете -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="arrow-prev" viewBox="0 0 1954 1304"><path fill="currentColor" transform="matrix(1 0 0 -1 0 1304)" d="M854 0 202 652 854 1304 970 1188 759 978Q693 912 605 838Q517 765 442 707Q499 718 556 726Q614 735 672 735H1698V569H672Q614 569 556 578Q499 586 442 597Q517 539 605 466Q693 392 759 326L970 116Z"/></symbol>
+  <symbol id="arrow-next" viewBox="0 0 1954 1304"><path fill="currentColor" transform="matrix(1 0 0 -1 0 1304)" d="M1100 0 984 116 1195 326Q1261 392 1349 466Q1437 539 1512 597Q1455 586 1398 578Q1340 569 1282 569H256V735H1282Q1340 735 1398 726Q1455 718 1512 707Q1437 765 1349 838Q1261 912 1195 978L984 1188L1100 1304L1752 652Z"/></symbol>
+  <symbol id="arrow-out" viewBox="0 0 1567 2458"><path fill="currentColor" transform="matrix(1 0 0 -1 0 1974)" d="M1320 196H1194V605Q1194 683 1200 777Q1207 871 1216 951Q1186 910 1153 870Q1120 830 1085 794L307 15L217 105L996 883Q1032 918 1072 950Q1112 983 1154 1013Q1073 1005 980 998Q886 992 808 992H398V1118H1320Z"/></symbol>
+</svg>
 
 <!-- ============================================================ Шапка -->
 <header class="nav" aria-label="Главное меню">
@@ -73,7 +79,7 @@
               <a class="btn btn--white" href="#footer">Подать заявку</a>
               <a class="btn btn--ghost" href="#categories">Выбрать номинацию</a>
             </div>
-            <a class="stage__link" href="#about">Регламент конкурса <svg class="site-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></a>
+            <a class="stage__link" href="#about">Регламент конкурса <svg class="site-arrow" aria-hidden="true" focusable="false"><use href="#arrow-next"/></svg></a>
           </div>
         </div>
       </div>
@@ -96,9 +102,9 @@
         <div class="about__body">
           <p class="about__lead">ADCR Awards — российский конкурс в области креатива, дизайна и рекламы. Работы оценивает совет жюри из ведущих арт-директоров и креативных лидеров страны, победы идут в зачёт Рейтинга креативности АКАР.</p>
           <div class="about__links">
-            <a class="link" href="#about"><span class="link__label">О клубе и конкурсе <svg class="site-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></span><span class="link__line"></span></a>
-            <a class="link" href="#about"><span class="link__label">Положение о жюри <svg class="site-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></span><span class="link__line"></span></a>
-            <a class="link" href="#about"><span class="link__label">Презентация проекта, PDF <svg class="site-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></span><span class="link__line"></span></a>
+            <a class="link" href="#about"><span class="link__label">О клубе и конкурсе <svg class="site-arrow" aria-hidden="true" focusable="false"><use href="#arrow-next"/></svg></span><span class="link__line"></span></a>
+            <a class="link" href="#about"><span class="link__label">Положение о жюри <svg class="site-arrow" aria-hidden="true" focusable="false"><use href="#arrow-next"/></svg></span><span class="link__line"></span></a>
+            <a class="link" href="#about"><span class="link__label">Презентация проекта, PDF <svg class="site-arrow" aria-hidden="true" focusable="false"><use href="#arrow-next"/></svg></span><span class="link__line"></span></a>
           </div>
         </div>
       </div></div>
@@ -112,8 +118,8 @@
     <h2 class="why__title" id="whyTitle" data-reveal="title">Зачем участвовать<br>в ADCR Awards?</h2>
     <div class="why__ctrl" data-reveal="fade">
       <div class="arrows">
-        <button class="arrow arrow--prev" id="whyPrev" type="button" aria-label="Предыдущий слайд" disabled><svg class="site-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M13 8H3m4-4L3 8l4 4" stroke="currentColor" stroke-width="1"/></svg></button>
-        <button class="arrow arrow--next" id="whyNext" type="button" aria-label="Следующий слайд"><svg class="site-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1"/></svg></button>
+        <button class="arrow arrow--prev" id="whyPrev" type="button" aria-label="Предыдущий слайд" disabled><svg class="site-arrow" aria-hidden="true" focusable="false"><use href="#arrow-prev"/></svg></button>
+        <button class="arrow arrow--next" id="whyNext" type="button" aria-label="Следующий слайд"><svg class="site-arrow" aria-hidden="true" focusable="false"><use href="#arrow-next"/></svg></button>
       </div>
     </div>
   </div>
@@ -219,11 +225,11 @@
       <h2 class="reviews__title" id="reviewsTitle" data-reveal="title">Отзывы резидентов</h2>
     </div>
     <div class="rv-wrap">
-      <button class="arrow arrow--prev arrow--dark rv-arrow rv-arrow--prev" id="rvPrev" type="button" aria-label="Предыдущие отзывы" disabled><svg class="site-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" transform="rotate(225 12 12)" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
+      <button class="arrow arrow--prev arrow--dark rv-arrow rv-arrow--prev" id="rvPrev" type="button" aria-label="Предыдущие отзывы" disabled><svg class="site-arrow" aria-hidden="true" focusable="false"><use href="#arrow-prev"/></svg></button>
       <div class="rv-viewport" id="rvViewport" tabindex="0" aria-roledescription="карусель" aria-label="Отзывы резидентов">
         <div class="rv-track" id="rvTrack"></div>
       </div>
-      <button class="arrow arrow--next arrow--dark rv-arrow rv-arrow--next" id="rvNext" type="button" aria-label="Следующие отзывы"><svg class="site-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
+      <button class="arrow arrow--next arrow--dark rv-arrow rv-arrow--next" id="rvNext" type="button" aria-label="Следующие отзывы"><svg class="site-arrow" aria-hidden="true" focusable="false"><use href="#arrow-next"/></svg></button>
     </div>
     <div class="rv-dots" id="rvDots" aria-label="Выбор отзыва"></div>
   </div>
@@ -234,7 +240,7 @@
   <div class="container">
     <div class="cats__head">
       <h2 class="cats__title" id="catsTitle" data-reveal="title">Категории<br>и требования</h2>
-      <a class="cats__all" href="#footer" data-reveal="fade">Все категории и требования <svg class="site-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></a>
+      <a class="cats__all" href="#footer" data-reveal="fade">Все категории и требования <svg class="site-arrow" aria-hidden="true" focusable="false"><use href="#arrow-next"/></svg></a>
     </div>
 
     <div class="cats__grid" data-reveal-group>
@@ -258,7 +264,7 @@
               <li>Интерактивные коммуникации</li>
               <li>Печатная и наружная реклама</li>
             </ul>
-            <a class="cat-card__more" href="#footer"><span class="link__label">Номинации и требования <svg class="site-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></span></a>
+            <a class="cat-card__more" href="#footer"><span class="link__label">Номинации и требования <svg class="site-arrow" aria-hidden="true" focusable="false"><use href="#arrow-next"/></svg></span></a>
           </div>
         </div>
       </article>
@@ -279,7 +285,7 @@
               <li>Диджитал дизайн</li>
               <li>Коммуникационный дизайн</li>
             </ul>
-            <a class="cat-card__more" href="#footer"><span class="link__label">Номинации и требования <svg class="site-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></span></a>
+            <a class="cat-card__more" href="#footer"><span class="link__label">Номинации и требования <svg class="site-arrow" aria-hidden="true" focusable="false"><use href="#arrow-next"/></svg></span></a>
           </div>
         </div>
       </article>
@@ -302,7 +308,7 @@
               <li>Диджитал дизайн</li>
               <li>Коммуникационный дизайн</li>
             </ul>
-            <a class="cat-card__more" href="#footer"><span class="link__label">Номинации и требования <svg class="site-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></span></a>
+            <a class="cat-card__more" href="#footer"><span class="link__label">Номинации и требования <svg class="site-arrow" aria-hidden="true" focusable="false"><use href="#arrow-next"/></svg></span></a>
           </div>
         </div>
       </article>
@@ -325,7 +331,7 @@
               <li>Диджитал дизайн</li>
               <li>Коммуникационный дизайн</li>
             </ul>
-            <a class="cat-card__more" href="#footer"><span class="link__label">Номинации и требования <svg class="site-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></span></a>
+            <a class="cat-card__more" href="#footer"><span class="link__label">Номинации и требования <svg class="site-arrow" aria-hidden="true" focusable="false"><use href="#arrow-next"/></svg></span></a>
           </div>
         </div>
       </article>
@@ -346,31 +352,31 @@
         <span class="pcard__num">01</span>
         <span class="pcard__title">Категории и номинации</span>
         <span class="pcard__desc">Куда подавать проект? Какие есть номинации?</span>
-        <span class="pcard__arrow" aria-hidden="true"><svg class="site-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></span>
+        <span class="pcard__arrow" aria-hidden="true"><svg class="site-arrow site-arrow--out" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></span>
       </a>
       <a class="pcard" href="#calendar" data-reveal>
         <span class="pcard__num">02</span>
         <span class="pcard__title">Стоимость участия</span>
         <span class="pcard__desc">Сколько стоит заявка? Есть ли скидки?</span>
-        <span class="pcard__arrow" aria-hidden="true"><svg class="site-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></span>
+        <span class="pcard__arrow" aria-hidden="true"><svg class="site-arrow site-arrow--out" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></span>
       </a>
       <a class="pcard" href="#calendar" data-reveal>
         <span class="pcard__num">03</span>
         <span class="pcard__title">Календарь проекта</span>
         <span class="pcard__desc">Какие сроки и этапы проекта?</span>
-        <span class="pcard__arrow" aria-hidden="true"><svg class="site-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></span>
+        <span class="pcard__arrow" aria-hidden="true"><svg class="site-arrow site-arrow--out" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></span>
       </a>
       <a class="pcard" href="#footer" data-reveal>
         <span class="pcard__num">04</span>
         <span class="pcard__title">Правила участия и материалы для подготовки</span>
         <span class="pcard__desc">Форматы файлов, ограничения, что можно и нельзя присылать? Чек-листы, шаблоны заявок и гайдбук для подачи работ.</span>
-        <span class="pcard__arrow" aria-hidden="true"><svg class="site-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></span>
+        <span class="pcard__arrow" aria-hidden="true"><svg class="site-arrow site-arrow--out" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></span>
       </a>
       <a class="pcard" href="#footer" data-reveal>
         <span class="pcard__num">05</span>
         <span class="pcard__title">FAQ и контакты</span>
         <span class="pcard__desc">Частые вопросы и куда писать?</span>
-        <span class="pcard__arrow" aria-hidden="true"><svg class="site-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></span>
+        <span class="pcard__arrow" aria-hidden="true"><svg class="site-arrow site-arrow--out" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></span>
       </a>
     </div>
 
@@ -493,26 +499,26 @@
   <div class="container">
     <div class="ratings__head">
       <h2 class="ratings__title" id="ratingsTitle" data-reveal="title">Рейтинги</h2>
-      <a class="linkline" href="#about" data-reveal="fade"><span class="link__label">Подробнее на странице «О конкурсе» <svg class="site-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></span></a>
+      <a class="linkline" href="#about" data-reveal="fade"><span class="link__label">Подробнее на странице «О конкурсе» <svg class="site-arrow" aria-hidden="true" focusable="false"><use href="#arrow-next"/></svg></span></a>
     </div>
     <div class="ratings__list" data-reveal-group>
       <a class="ratingrow" href="#about" data-reveal>
         <span class="ratingrow__num">01</span>
         <span class="ratingrow__title">Рейтинг креаторов брендинга — совместно с BrandHub</span>
         <span class="ratingrow__desc">Это рейтинг про персоналии. Здесь важно, кто стоит за проектом, а не только в каком агентстве он сделан.</span>
-        <span class="ratingrow__arrow" aria-hidden="true"><svg class="site-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></span>
+        <span class="ratingrow__arrow" aria-hidden="true"><svg class="site-arrow site-arrow--out" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></span>
       </a>
       <a class="ratingrow" href="#about" data-reveal>
         <span class="ratingrow__num">02</span>
         <span class="ratingrow__title">ADCR Awards в Национальном рейтинге креативности агентств АКАР</span>
         <span class="ratingrow__desc">Национальный Рейтинг креативности агентств АКАР — индустриальная система оценки, где позиции формируются по результатам конкурсов, включая ADCR Awards.</span>
-        <span class="ratingrow__arrow" aria-hidden="true"><svg class="site-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></span>
+        <span class="ratingrow__arrow" aria-hidden="true"><svg class="site-arrow site-arrow--out" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></span>
       </a>
       <a class="ratingrow" href="#about" data-reveal>
         <span class="ratingrow__num">03</span>
         <span class="ratingrow__title">Статистика ADCR Awards — собственный учёт награждённых</span>
         <span class="ratingrow__desc">Открытая статистика конкурса: она показывает динамику и помогает видеть индустрию в цифрах.</span>
-        <span class="ratingrow__arrow" aria-hidden="true"><svg class="site-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></span>
+        <span class="ratingrow__arrow" aria-hidden="true"><svg class="site-arrow site-arrow--out" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></span>
       </a>
     </div>
 
@@ -537,39 +543,39 @@
     </div>
     <div class="jury__row">
       <p class="jury__desc" data-reveal>Работы оценивают креативные директора, арт-директора и дизайнеры ведущих агентств и студий. У каждого направления — свой состав и председатель.</p>
-      <a class="btn btn--ghost" href="#jury" data-reveal="fade">Весь состав жюри <svg class="site-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></a>
+      <a class="btn btn--ghost" href="#jury" data-reveal="fade">Весь состав жюри <svg class="site-arrow" aria-hidden="true" focusable="false"><use href="#arrow-next"/></svg></a>
     </div>
     <ul class="jury__grid" data-reveal-group>
-      <li class="jcard" data-reveal>
+      <li data-reveal><a class="jcard" href="#jury">
         <div class="jcard__photo"><img src="assets/jury/jury-1.png" alt="Артём Царегородцев" loading="lazy" style="--w:241%;--l:-97.44%;--t:-36.15%"></div>
         <p class="jcard__name">Артём Царегородцев</p>
         <p class="jcard__role">Креативный директор, сооснователь Zebra Hero</p>
         <p class="jcard__rank">Председатель</p>
-      </li>
-      <li class="jcard" data-reveal>
+      </a></li>
+      <li data-reveal><a class="jcard" href="#jury">
         <div class="jcard__photo"><img src="assets/jury/jury-2.png" alt="Антон Рожин" loading="lazy" style="--w:100.5%;--l:-0.51%;--t:-0.18%"></div>
         <p class="jcard__name">Антон Рожин</p>
         <p class="jcard__role">Креативный директор Восход</p>
         <p class="jcard__rank" aria-hidden="true">Председатель</p>
-      </li>
-      <li class="jcard" data-reveal>
+      </a></li>
+      <li data-reveal><a class="jcard" href="#jury">
         <div class="jcard__photo"><img src="assets/jury/jury-3.png" alt="Мария Чаклина" loading="lazy" style="--w:100%;--l:0%;--t:-0.15%"></div>
         <p class="jcard__name">Мария Чаклина</p>
         <p class="jcard__role">Креативный директор, сооснователь After Agency</p>
         <p class="jcard__rank" aria-hidden="true">Председатель</p>
-      </li>
-      <li class="jcard" data-reveal>
+      </a></li>
+      <li data-reveal><a class="jcard" href="#jury">
         <div class="jcard__photo"><img src="assets/jury/jury-4.png" alt="Дмитрий Гордеев" loading="lazy" style="--w:128.7%;--l:-14.36%;--t:-4.58%"></div>
         <p class="jcard__name">Дмитрий Гордеев</p>
         <p class="jcard__role">Креативный директор emg</p>
         <p class="jcard__rank" aria-hidden="true">Председатель</p>
-      </li>
-      <li class="jcard" data-reveal>
+      </a></li>
+      <li data-reveal><a class="jcard" href="#jury">
         <div class="jcard__photo"><img src="assets/jury/jury-5.png" alt="Олег Туманов" loading="lazy" style="--w:100.5%;--l:-0.51%;--t:-0.18%"></div>
         <p class="jcard__name">Олег Туманов</p>
         <p class="jcard__role">Исполнительный креативный директор GG</p>
         <p class="jcard__rank" aria-hidden="true">Председатель</p>
-      </li>
+      </a></li>
     </ul>
   </div>
 </section>
@@ -579,19 +585,19 @@
   <div class="container">
     <div class="partners__head">
       <h2 class="partners__title" id="partnersTitle" data-reveal="title">Партнеры</h2>
-      <a class="linkline linkline--light" href="#partners" data-reveal="fade"><span class="link__label">Все партнёры <svg class="site-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></span></a>
+      <a class="linkline linkline--light" href="#partners" data-reveal="fade"><span class="link__label">Все партнёры <svg class="site-arrow" aria-hidden="true" focusable="false"><use href="#arrow-next"/></svg></span></a>
     </div>
     <ul class="partners__grid" data-reveal-group>
-      <li class="partner" data-reveal><span class="partner__logo"><img src="assets/partners/p01.png" alt="ЦРБК" loading="lazy"></span><span class="partner__role">Организатор</span></li>
-      <li class="partner" data-reveal><span class="partner__logo"><img src="assets/partners/p02.png" alt="АКАР" loading="lazy"></span><span class="partner__role">При поддержке</span></li>
-      <li class="partner" data-reveal><span class="partner__logo"><img src="assets/partners/p03.png" alt="ADPASS" loading="lazy"></span><span class="partner__role">Ключевой медиаресурс индустрии</span></li>
-      <li class="partner" data-reveal><span class="partner__logo"><img src="assets/partners/p04.png" alt="ТАСС" loading="lazy"></span><span class="partner__role">Генеральное информационное агентство</span></li>
-      <li class="partner" data-reveal><span class="partner__logo"><img src="assets/partners/p05.png" alt="Сноб" loading="lazy"></span><span class="partner__role">Ключевой медиапартнёр</span></li>
-      <li class="partner" data-reveal><span class="partner__logo"><img src="assets/partners/p06.png" alt="HSE Art and Design School" loading="lazy"></span><span class="partner__role">Генеральный образовательный партнёр</span></li>
-      <li class="partner" data-reveal><span class="partner__logo"><img src="assets/partners/p07.png" alt="АКОС" loading="lazy"></span><span class="partner__role">Индустриальный партнёр</span></li>
-      <li class="partner" data-reveal><span class="partner__logo"><img src="assets/partners/p08.png" alt="Санкт-Петербургский Союз дизайнеров" loading="lazy"></span><span class="partner__role">[Роль партнёра]</span></li>
-      <li class="partner" data-reveal><span class="partner__logo"><img src="assets/partners/p09.png" alt="АБКР" loading="lazy"></span><span class="partner__role">Индустриальный партнёр</span></li>
-      <li class="partner" data-reveal><span class="partner__logo"><img src="assets/partners/p10.png" alt="NOVIKOV TV" loading="lazy"></span><span class="partner__role">[Роль партнёра]</span></li>
+      <li data-reveal><a class="partner" href="#partners"><span class="partner__logo"><img src="assets/partners/p01.png" alt="ЦРБК" loading="lazy"></span><span class="partner__role">Организатор</span></a></li>
+      <li data-reveal><a class="partner" href="#partners"><span class="partner__logo"><img src="assets/partners/p02.png" alt="АКАР" loading="lazy"></span><span class="partner__role">При поддержке</span></a></li>
+      <li data-reveal><a class="partner" href="#partners"><span class="partner__logo"><img src="assets/partners/p03.png" alt="ADPASS" loading="lazy"></span><span class="partner__role">Ключевой медиаресурс индустрии</span></a></li>
+      <li data-reveal><a class="partner" href="#partners"><span class="partner__logo"><img src="assets/partners/p04.png" alt="ТАСС" loading="lazy"></span><span class="partner__role">Генеральное информационное агентство</span></a></li>
+      <li data-reveal><a class="partner" href="#partners"><span class="partner__logo"><img src="assets/partners/p05.png" alt="Сноб" loading="lazy"></span><span class="partner__role">Ключевой медиапартнёр</span></a></li>
+      <li data-reveal><a class="partner" href="#partners"><span class="partner__logo"><img src="assets/partners/p06.png" alt="HSE Art and Design School" loading="lazy"></span><span class="partner__role">Генеральный образовательный партнёр</span></a></li>
+      <li data-reveal><a class="partner" href="#partners"><span class="partner__logo"><img src="assets/partners/p07.png" alt="АКОС" loading="lazy"></span><span class="partner__role">Индустриальный партнёр</span></a></li>
+      <li data-reveal><a class="partner" href="#partners"><span class="partner__logo"><img src="assets/partners/p08.png" alt="Санкт-Петербургский Союз дизайнеров" loading="lazy"></span><span class="partner__role">[Роль партнёра]</span></a></li>
+      <li data-reveal><a class="partner" href="#partners"><span class="partner__logo"><img src="assets/partners/p09.png" alt="АБКР" loading="lazy"></span><span class="partner__role">Индустриальный партнёр</span></a></li>
+      <li data-reveal><a class="partner" href="#partners"><span class="partner__logo"><img src="assets/partners/p10.png" alt="NOVIKOV TV" loading="lazy"></span><span class="partner__role">[Роль партнёра]</span></a></li>
     </ul>
   </div>
 </section>
@@ -653,6 +659,6 @@
 </footer>
 
 
-<script src="app.js?v=20261223-2" defer></script>
+<script src="app.js?v=202612231846" defer></script>
 </body>
 </html>
