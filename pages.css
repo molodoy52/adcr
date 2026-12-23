@@ -172,11 +172,10 @@ a.cmain__big:hover { color: var(--grey-med); }
 .cperson__links .cperson__tg:hover { color: var(--black); }
 
 /* ------------------------------------------------------------------ FAQ */
-.faq__group { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; padding: 40px 0 48px; border-top: 1px solid rgba(20, 20, 20, .14); scroll-margin-top: 110px; }
-.faq__name { align-self: start; position: sticky; top: calc(var(--nav-h, 81px) + 32px); font-family: var(--sans); font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
+.faq__group { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; padding: 16px 0 32px; border-top: 1px solid rgba(20, 20, 20, .14); scroll-margin-top: 110px; }
+.faq__name { align-self: start; position: sticky; top: calc(var(--nav-h, 81px) + 24px); padding-top: 20px; font-family: var(--sans); font-weight: 700; font-size: 32px; line-height: 1.1; letter-spacing: -.02em; }
 .faq__items > .acc:first-child { border-top: 0; }
 .faq__items > .acc:last-child { border-bottom: 0; }
-.faq__items > .acc:first-child .acc__head { padding-top: 0; }
 .faq .acc__title { font-size: 20px; }
 .faq .acc__body { padding-bottom: 32px; }
 
