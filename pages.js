@@ -101,8 +101,8 @@
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function plural(n, a, b, c) { var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : (m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c); }
-  function chip(label, val, key, on, count) {
-    return '<button class="chip' + (on ? ' is-on' : '') + '" type="button" data-' + key + '="' + esc(val) + '" aria-pressed="' + on + '">' + esc(label) + (count != null ? ' <i>' + count + '</i>' : '') + '</button>';
+  function chip(label, val, key, on, count, dot) {
+    return '<button class="chip' + (on ? ' is-on' : '') + '" type="button" data-' + key + '="' + esc(val) + '" aria-pressed="' + on + '">' + (dot ? '<span class="chip__dot" data-a="' + dot + '" aria-hidden="true"></span>' : '') + esc(label) + (count != null ? ' <i>' + count + '</i>' : '') + '</button>';
   }
   function count(cats, award) {
     var n = 0;
@@ -118,7 +118,7 @@
     }).join('') : '';
     var pool = cats.filter(function (c) { return state.group === 'all' || c[0] === state.group; });
     awardsEl.innerHTML = chip('Все награды', 'all', 'award', state.award === 'all', count(pool, 'all')) + AW.map(function (a) {
-      return chip(AWN[a], a, 'award', state.award === a, count(pool, a));
+      return chip(AWN[a], a, 'award', state.award === a, count(pool, a), a);
     }).join('');
   }
   function card(w, i) {
@@ -152,7 +152,6 @@
       html += '<section class="wcat"><div class="wcat__head"><h2 class="wcat__title">' + grp + esc(c[1]) + '</h2><span class="pmeta">' + n + ' ' + plural(n, 'награда', 'награды', 'наград') + '</span></div>' + inner + '</section>';
     });
     list.innerHTML = html || '<p class="wempty">В этом году таких наград нет.</p>';
-    sum.textContent = 'ADCR Awards ' + state.year + ' · ' + total + ' ' + plural(total, 'награда', 'награды', 'наград');
   }
   function render() { renderFilters(); renderList(); }
   function setYear(y) {
