@@ -71,8 +71,8 @@
 
 /* текст ответа / описания */
 .rich { font-size: 16px; line-height: 1.5; color: var(--black); max-width: 860px; }
-.rich p, .rich ul { margin: 0; }
-.rich > * + * { margin-top: 12px; }
+.rich :where(p, ul) { margin: 0; }
+.rich > * + * { margin-top: 14px; }
 .rich ul li { position: relative; padding-left: 20px; }
 .rich ul li + li { margin-top: 6px; }
 .rich ul li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 6px; height: 1px; background: currentColor; }
