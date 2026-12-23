@@ -123,11 +123,9 @@
 .jtools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 64px; }
 
 /* ------------------------------------------------------------------ партнёры */
-.pgroup { --n: 4; display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 48px 0 56px; border-top: 1px solid rgba(255, 255, 255, .14); text-align: center; }
+.pgroup { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; padding: 40px 0 48px; border-top: 1px solid rgba(255, 255, 255, .14); }
 .pgroup__name { font-family: var(--sans); font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
-/* плитки по центру: неполный ряд встаёт посередине, как логотипы на главной */
-.pgroup__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 16px; width: 100%; }
-.pgroup__grid > .pitem { flex: 0 0 calc((100% - (var(--n) - 1) * 16px) / var(--n)); }
+.pgroup__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; }
 .ptile {
   position: relative; height: 160px; display: flex; align-items: center; justify-content: center; padding: 24px; border: 1px solid rgba(255, 255, 255, .12);
   transition: border-color .2s ease, background-color .2s ease;
@@ -137,7 +135,7 @@
 .ptile:hover { border-color: rgba(255, 255, 255, .6); background: rgba(255, 255, 255, .04); }
 .ptile:hover img, .ptile:hover .site-arrow { opacity: 1; }
 .pitem { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.pitem__role { font-size: 14px; line-height: 1.4; color: var(--grey-med); }
+.pitem__role { font-size: 14px; line-height: 1.4; color: var(--grey-med); text-align: center; }
 .pitem:hover .ptile { border-color: rgba(255, 255, 255, .6); background: rgba(255, 255, 255, .04); }
 .pitem:hover .ptile img, .pitem:hover .site-arrow { opacity: 1; }
 .pitem:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
@@ -251,7 +249,7 @@ a.cmain__big:hover { color: var(--grey-med); }
   .phero__title { font-size: 80px; }
   .phero { padding-top: 160px; }
   .noms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pgroup { --n: 3; }
+  .pgroup__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .creq { grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; }
   .cmain__big { font-size: 40px; }
 }
@@ -267,7 +265,7 @@ a.cmain__big:hover { color: var(--grey-med); }
   .clist .acc__title { font-size: 26px; }
   .acc__note { display: none; }
   .creq { grid-template-columns: minmax(0, 1fr); }
-  .pgroup { gap: 24px; }
+  .pgroup { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .cmain { grid-template-columns: minmax(0, 1fr); }
   .trow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 24px; }
   .trow__role { grid-column: 1; grid-row: 2; }
@@ -304,9 +302,7 @@ a.cmain__big:hover { color: var(--grey-med); }
   .creq__card { padding: 24px; }
   .jgroup + .jgroup { margin-top: 64px; }
   .jgroup .jury__grid { row-gap: 32px; }
-  .pgroup { --n: 2; }
-  .pgroup__grid { gap: 8px; }
-  .pgroup__grid > .pitem { flex-basis: calc((100% - 8px) / 2); }
+  .pgroup__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .ptile { height: 112px; padding: 16px; }
   .ptile img { max-height: 56px; max-width: 80%; }
   .pitem__role { font-size: 12px; }
