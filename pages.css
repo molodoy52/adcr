@@ -190,14 +190,14 @@ a.cmain__big:hover { color: var(--grey-med); }
 .faq .acc__body { padding-bottom: 32px; }
 
 /* ------------------------------------------------------------------ победители */
-.wtools { position: sticky; top: var(--nav-h, 81px); z-index: 5; padding: 10px 0; background: var(--white); border-bottom: 1px solid rgba(20, 20, 20, .1); }
+.wtools { position: sticky; top: var(--nav-h, 81px); z-index: 5; padding: 20px 0; background: var(--white); border-bottom: 1px solid rgba(20, 20, 20, .1); }
 /* фильтры в один ряд: год · блок · награда, лишнее прокручивается вбок */
-.wtools__row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; row-gap: 8px; }
+.wtools__row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; row-gap: 8px; }
 .wtools__row::-webkit-scrollbar { display: none; }
-.wtools__row .chips { flex: none; flex-wrap: nowrap; margin: 0; padding: 0; overflow: visible; gap: 6px; }
+.wtools__row .chips { flex: none; flex-wrap: nowrap; margin: 0; padding: 0; overflow: visible; gap: 8px; }
 .wtools__row .chips:empty { display: none; }
-.wtools__row .chip { height: 34px; padding: 0 14px; font-size: 13px; }
-.wtools__sep { flex: none; width: 1px; height: 20px; margin: 0 8px; background: rgba(20, 20, 20, .14); }
+.wtools__row .chip { height: 42px; padding: 0 20px; font-size: 14px; }
+.wtools__sep { flex: none; width: 1px; height: 24px; margin: 0 14px; background: rgba(20, 20, 20, .14); }
 .wsel { position: relative; flex: none; }
 .wsel[hidden] { display: none; }
 .wsel select { appearance: none; -webkit-appearance: none; height: 34px; padding: 0 36px 0 14px; border: 1px solid rgba(20, 20, 20, .2); border-radius: 9999px; background: var(--white); color: var(--black); font: 500 13px/1 var(--sans); cursor: pointer; transition: border-color var(--hover-duration) var(--ease); }
@@ -205,17 +205,17 @@ a.cmain__big:hover { color: var(--grey-med); }
 .wsel select:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
 .wsel select:focus { outline: none; }
 .wsel.is-custom select { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-.wsel__btn { display: inline-flex; align-items: center; height: 34px; padding: 0 36px 0 14px; border: 1px solid rgba(20, 20, 20, .2); border-radius: 9999px; background: var(--white); color: var(--black); font: 500 13px/1 var(--sans); cursor: pointer; white-space: nowrap; transition: border-color var(--hover-duration) var(--ease); }
+.wsel__btn { display: inline-flex; align-items: center; height: 42px; padding: 0 42px 0 20px; border: 1px solid rgba(20, 20, 20, .2); border-radius: 9999px; background: var(--white); color: var(--black); font: 500 14px/1 var(--sans); cursor: pointer; white-space: nowrap; transition: border-color var(--hover-duration) var(--ease); }
 .wsel__btn:hover, .wsel.is-open .wsel__btn { border-color: var(--black); }
 .wsel__btn:focus { outline: none; }
 .wsel__btn:focus-visible { border-color: var(--black); box-shadow: 0 0 0 1px var(--black); }
 .wsel.is-open::after { transform: rotate(-135deg); margin-top: -1px; }
 .wsel__menu { position: absolute; left: 0; top: calc(100% + 6px); z-index: 20; min-width: 100%; max-height: 320px; overflow-y: auto; margin: 0; padding: 6px; list-style: none; background: var(--white); border: 1px solid rgba(20, 20, 20, .12); border-radius: 16px; box-shadow: 0 12px 32px rgba(20, 20, 20, .12); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity var(--hover-duration) var(--ease), transform var(--hover-duration) var(--ease), visibility 0s linear var(--hover-duration); }
 .wsel.is-open .wsel__menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.wsel__opt { padding: 9px 12px; border-radius: 10px; font: 500 13px/1.2 var(--sans); white-space: nowrap; cursor: pointer; transition: background-color var(--hover-duration) var(--ease); }
+.wsel__opt { padding: 10px 14px; border-radius: 10px; font: 500 14px/1.2 var(--sans); white-space: nowrap; cursor: pointer; transition: background-color var(--hover-duration) var(--ease); }
 .wsel__opt:hover { background: rgba(20, 20, 20, .06); }
 .wsel__opt.is-on { background: var(--black); color: var(--white); }
-.wsel::after { content: ""; position: absolute; right: 15px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); pointer-events: none; }
+.wsel::after { content: ""; position: absolute; right: 19px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); pointer-events: none; }
 .chip__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
 .chip__dot[data-a="золото"] { --c: #C9A227; } .chip__dot[data-a="серебро"] { --c: #A8ADB3; } .chip__dot[data-a="бронза"] { --c: #A86A3D; }
 .wsum { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; color: var(--grey); }
@@ -227,7 +227,7 @@ a.cmain__big:hover { color: var(--grey-med); }
 /* номинация: название слева (липнет при прокрутке), работы справа */
 .wnom { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 32px; padding: 32px 0 40px; border-top: 1px solid rgba(20, 20, 20, .14); }
 .wcat__head + .wnom { border-top-color: var(--black); }
-.wnom__title { align-self: start; position: sticky; top: 152px; font-family: var(--sans); font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
+.wnom__title { align-self: start; position: sticky; top: 182px; font-family: var(--sans); font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
 .wgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
 .wcard { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .wcard__media { position: relative; aspect-ratio: 450 / 350; overflow: hidden; background: #EDEDED; }
@@ -410,4 +410,10 @@ a.cmain__big:hover { color: var(--grey-med); }
   .cbanner__icon img { width: 32px; height: 32px; }
   .cbanner__title { font-size: 30px; }
   .cbanner__text { font-size: 15px; }
+}
+@media (max-width: 720px) {
+  .wtools { padding: 12px 0; }
+  .wtools__row .chip { height: 38px; padding: 0 16px; }
+  .wsel__btn { height: 38px; padding: 0 38px 0 16px; }
+  .wsel::after { right: 16px; }
 }
