@@ -194,7 +194,12 @@ a.cmain__big:hover { color: var(--grey-med); }
 .wtools__row .chips:empty { display: none; }
 .wtools__row .chip { height: 34px; padding: 0 14px; font-size: 13px; }
 .wtools__sep { flex: none; width: 1px; height: 20px; margin: 0 8px; background: rgba(20, 20, 20, .14); }
-.wtools__row .chips:empty + .wtools__sep { display: none; }
+.wsel { position: relative; flex: none; }
+.wsel[hidden] { display: none; }
+.wsel select { appearance: none; -webkit-appearance: none; height: 34px; padding: 0 36px 0 14px; border: 1px solid rgba(20, 20, 20, .2); border-radius: 9999px; background: var(--white); color: var(--black); font: 500 13px/1 var(--sans); cursor: pointer; transition: border-color var(--hover-duration) var(--ease); }
+.wsel select:hover { border-color: var(--black); }
+.wsel select:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+.wsel::after { content: ""; position: absolute; right: 15px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); pointer-events: none; }
 .chip__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
 .chip__dot[data-a="золото"] { --c: #C9A227; } .chip__dot[data-a="серебро"] { --c: #A8ADB3; } .chip__dot[data-a="бронза"] { --c: #A86A3D; }
 .wsum { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; color: var(--grey); }
@@ -206,7 +211,7 @@ a.cmain__big:hover { color: var(--grey-med); }
 /* номинация: название слева (липнет при прокрутке), работы справа */
 .wnom { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 32px; padding: 32px 0 40px; border-top: 1px solid rgba(20, 20, 20, .14); }
 .wcat__head + .wnom { border-top-color: var(--black); }
-.wnom__title { align-self: start; position: sticky; top: 160px; font-family: var(--sans); font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
+.wnom__title { align-self: start; position: sticky; top: 152px; font-family: var(--sans); font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
 .wgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
 .wcard { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .wcard__media { position: relative; aspect-ratio: 450 / 350; overflow: hidden; background: #EDEDED; }
@@ -385,4 +390,9 @@ a.cmain__big:hover { color: var(--grey-med); }
   .wslide__play { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
   .wslide__play::after { left: 26px; top: 21px; border-left-width: 16px; border-top-width: 11px; border-bottom-width: 11px; }
   .wslide__label { top: calc(50% + 44px); }
+}
+@media (max-width: 720px) {
+  .wtools__row { flex-wrap: wrap; overflow: visible; row-gap: 8px; }
+  .wtools__sep { display: none; }
+  .wtools__row .chips { flex: 1 0 100%; width: 100%; overflow-x: auto; margin: 0 calc(-1 * var(--pad-x)); padding: 0 var(--pad-x); }
 }

@@ -92,7 +92,7 @@
   'use strict';
   var DATA = window.ADCR_WINNERS, list = document.getElementById('wList');
   if (!DATA || !list) return;
-  var yearsEl = document.getElementById('wYears'), groupsEl = document.getElementById('wGroups'), awardsEl = document.getElementById('wAwards'), sum = document.getElementById('wSum');
+  var yearsEl = document.getElementById('wYears'), groupsEl = document.getElementById('wGroups'), awardsEl = document.getElementById('wAwards');
   var AW = ['золото', 'серебро', 'бронза'], AWN = { 'золото': 'Золото', 'серебро': 'Серебро', 'бронза': 'Бронза' };
   var OLD = 'https://awards.artdirectorsclub.ru';
   var state = { year: Object.keys(DATA).sort().pop(), group: 'all', award: 'all' };
@@ -104,21 +104,15 @@
   function chip(label, val, key, on, count, dot) {
     return '<button class="chip' + (on ? ' is-on' : '') + '" type="button" data-' + key + '="' + esc(val) + '" aria-pressed="' + on + '">' + (dot ? '<span class="chip__dot" data-a="' + dot + '" aria-hidden="true"></span>' : '') + esc(label) + (count != null ? ' <i>' + count + '</i>' : '') + '</button>';
   }
-  function count(cats, award) {
-    var n = 0;
-    cats.forEach(function (c) { c[2].forEach(function (nm) { nm[1].forEach(function (w) { if (award === 'all' || w[0] === award) n++; }); }); });
-    return n;
-  }
   function renderFilters() {
     var cats = DATA[state.year], groups = [];
     cats.forEach(function (c) { if (c[0] && groups.indexOf(c[0]) === -1) groups.push(c[0]); });
     if (groups.indexOf(state.group) === -1) state.group = 'all';
-    groupsEl.innerHTML = groups.length ? chip('Все блоки', 'all', 'group', state.group === 'all') + groups.map(function (g) {
-      return chip(g, g, 'group', state.group === g, count(cats.filter(function (c) { return c[0] === g; }), 'all'));
-    }).join('') : '';
-    var pool = cats.filter(function (c) { return state.group === 'all' || c[0] === state.group; });
-    awardsEl.innerHTML = chip('Все награды', 'all', 'award', state.award === 'all', count(pool, 'all')) + AW.map(function (a) {
-      return chip(AWN[a], a, 'award', state.award === a, count(pool, a), a);
+    groupsEl.innerHTML = '<option value="all">Все блоки</option>' + groups.map(function (g) { return '<option value="' + esc(g) + '">' + esc(g) + '</option>'; }).join('');
+    groupsEl.value = state.group;
+    groupsEl.parentNode.hidden = !groups.length;
+    awardsEl.innerHTML = chip('Все награды', 'all', 'award', state.award === 'all') + AW.map(function (a) {
+      return chip(AWN[a], a, 'award', state.award === a, null, a);
     }).join('');
   }
   function card(w, i) {
@@ -157,14 +151,11 @@
   function setYear(y) {
     if (!DATA[y]) return;
     state.year = y;
-    Array.prototype.forEach.call(yearsEl.children, function (b) { var on = b.dataset.year === y; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+    yearsEl.value = y;
     render();
   }
-  yearsEl.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-year]'); if (!b) return;
-    setYear(b.dataset.year); history.replaceState(null, '', '#' + b.dataset.year);
-  });
-  groupsEl.addEventListener('click', function (e) { var b = e.target.closest('[data-group]'); if (!b) return; state.group = b.dataset.group; render(); });
+  yearsEl.addEventListener('change', function () { setYear(yearsEl.value); history.replaceState(null, '', '#' + yearsEl.value); });
+  groupsEl.addEventListener('change', function () { state.group = groupsEl.value; render(); });
   awardsEl.addEventListener('click', function (e) { var b = e.target.closest('[data-award]'); if (!b) return; state.award = b.dataset.award; render(); });
 
   /* ---------- попап кейса ---------- */
