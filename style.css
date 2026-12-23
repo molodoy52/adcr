@@ -294,7 +294,7 @@ body { --hover-duration: .3s; }
   .hero__title { font-size: 160px; }
 }
 @media (max-width: 1440px) {
-  .hero__title { font-size: 192px; }
+  .hero__title { font-size: 150px; }
 }
 @media (max-width: 1180px) {
   .hero__title { font-size: 132px; }

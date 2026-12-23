@@ -48,32 +48,11 @@
   if (h && chips.some(function (c) { return c.dataset.filter === h; })) set(h);
 })();
 
-/* ------------------------------------------------------------ FAQ: поиск и подсветка раздела в меню */
+/* ------------------------------------------------------------ FAQ: подсветка раздела в меню */
 (function () {
   'use strict';
-  var input = document.getElementById('faqSearch');
-  if (!input) return;
   var groups = Array.prototype.slice.call(document.querySelectorAll('.faq__group'));
-  var empty = document.getElementById('faqEmpty');
-  var items = [];
-  groups.forEach(function (g) {
-    Array.prototype.forEach.call(g.querySelectorAll('.acc'), function (d) { items.push({ el: d, g: g, text: d.textContent.toLowerCase().replace(/ё/g, 'е') }); });
-  });
-  input.addEventListener('input', function () {
-    var q = input.value.trim().toLowerCase().replace(/ё/g, 'е');
-    var any = false;
-    items.forEach(function (it) {
-      var hit = !q || it.text.indexOf(q) !== -1;
-      it.el.hidden = !hit;
-      if (q) it.el.open = hit;
-    });
-    groups.forEach(function (g) {
-      var vis = Array.prototype.some.call(g.querySelectorAll('.acc'), function (d) { return !d.hidden; });
-      g.hidden = !vis; if (vis) any = true;
-    });
-    if (!q) items.forEach(function (it) { it.el.open = false; });
-    empty.hidden = any;
-  });
+  if (!groups.length) return;
   /* открыть вопрос по ссылке из меню */
   var nav = Array.prototype.slice.call(document.querySelectorAll('[data-faq-nav]'));
   if ('IntersectionObserver' in window) {
