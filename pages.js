@@ -66,6 +66,43 @@
   }
 })();
 
+/* ------------------------------------------------------------ Жюри: попап с карточкой */
+(function () {
+  'use strict';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-jury]'));
+  if (!cards.length) return;
+  var M = document.createElement('div'), last = null;
+  M.className = 'wmodal jmodal';
+  M.innerHTML = '<div class="wmodal__backdrop" data-close></div><div class="wmodal__dialog" role="dialog" aria-modal="true" aria-labelledby="jmName">' +
+    '<button class="wmodal__close" type="button" data-close aria-label="Закрыть"><span></span><span></span></button><div class="jmodal__body" id="jmBody"></div></div>';
+  document.body.appendChild(M);
+  var body = M.querySelector('#jmBody');
+  function q(c, s) { var e = c.querySelector(s); return e ? e.innerHTML.trim() : ''; }
+  function open(c, push) {
+    var g = c.closest('.jgroup'), img = c.querySelector('img'), bio = q(c, '.jcard__bio');
+    body.innerHTML = '<div class="jmodal__photo"><img src="' + img.getAttribute('src') + '" alt=""></div><div class="jmodal__info">' +
+      '<span class="jmodal__group">' + (g ? g.querySelector('.jgroup__name').textContent : '') + '</span>' +
+      (c.querySelector('.jcard__rank--chair') ? '<span class="jmodal__chair">Председатель</span>' : '') +
+      '<h2 class="jmodal__name" id="jmName">' + q(c, '.jcard__name') + '</h2><p class="jmodal__role">' + q(c, '.jcard__role') + '</p>' +
+      (bio ? '<div class="jmodal__bio rich rich--light">' + bio + '</div>' : '') + '</div>';
+    last = c;
+    if (push) history.replaceState(null, '', c.getAttribute('href'));
+    document.documentElement.classList.add('is-wmodal');
+    requestAnimationFrame(function () { M.classList.add('is-open'); M.querySelector('.wmodal__close').focus(); });
+  }
+  function close() {
+    if (!M.classList.contains('is-open')) return;
+    M.classList.remove('is-open'); document.documentElement.classList.remove('is-wmodal');
+    history.replaceState(null, '', location.pathname + location.search);
+    if (last) last.focus({ preventScroll: true });
+  }
+  cards.forEach(function (c) { c.addEventListener('click', function (e) { e.preventDefault(); open(c, true); }); });
+  M.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  var h = location.hash;
+  if (/^#j\d+$/.test(h)) { var c = document.querySelector('[data-jury][href="' + h + '"]'); if (c) open(c, false); }
+})();
+
 /* ------------------------------------------------------------ Победители: год → блок → награда, попап кейса */
 (function () {
   'use strict';

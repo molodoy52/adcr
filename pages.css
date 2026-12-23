@@ -114,13 +114,31 @@
 .creq__mail:hover { color: var(--grey-med); }
 
 /* ------------------------------------------------------------------ жюри */
-.jgroup + .jgroup { margin-top: 96px; }
+.jgroup { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; padding: 40px 0 56px; border-top: 1px solid rgba(255, 255, 255, .14); }
 .jgroup[hidden] { display: none; }
-.jgroup__head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(255, 255, 255, .14); }
-.jgroup .jury__grid { margin-top: 40px; row-gap: 48px; }
-.jcard__photo img.is-cover { inset: 0; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
-.jcard__rank--chair { display: inline-flex; align-self: flex-start; width: auto; padding: 4px 10px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 9999px; color: var(--white); }
-.jtools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 64px; }
+.jgroup__name { align-self: start; position: sticky; top: calc(var(--nav-h, 81px) + 32px); font-family: var(--sans); font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
+.jgroup .jury__grid { margin-top: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 24px; }
+.jitem { min-width: 0; }
+.jcard { color: var(--white); }
+.jcard__photo img.is-cover { inset: 0; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.jcard:hover .jcard__photo img { transform: scale(1.04); }
+.jcard__name { transition: color var(--hover-duration) var(--ease); }
+.jcard:hover .jcard__name { color: var(--grey-med); }
+.jcard:focus-visible { outline: 2px solid var(--white); outline-offset: 6px; }
+.jcard__rank--chair { display: inline-flex; align-self: flex-start; width: auto; padding: 4px 10px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 9999px; color: var(--white); font-size: 12px; line-height: 1.2; }
+.jtools { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 48px; }
+/* попап члена жюри */
+.jmodal .wmodal__dialog { width: min(920px, 100%); }
+.jmodal__body { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; align-items: start; padding: 48px 40px; overflow-y: auto; overscroll-behavior: contain; }
+.jmodal__photo { aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; background: var(--ink); }
+.jmodal__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.jmodal__info { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-top: 8px; }
+.jmodal__group { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; color: var(--grey); }
+.jmodal__chair { padding: 4px 10px; border: 1px solid rgba(20, 20, 20, .2); border-radius: 9999px; font-size: 12px; line-height: 1.2; }
+.jmodal__name { font-family: var(--sans); font-weight: 700; font-size: 40px; line-height: 1.1; letter-spacing: -.02em; }
+.jmodal__role { font-size: 18px; line-height: 1.4; }
+.jmodal__bio { margin-top: 8px; padding-top: 24px; border-top: 1px solid rgba(20, 20, 20, .1); width: 100%; }
+.jmodal .wmodal__close { position: absolute; right: 16px; top: 16px; z-index: 1; margin: 0; }
 
 /* ------------------------------------------------------------------ партнёры */
 .pgroup { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; padding: 40px 0 48px; border-top: 1px solid rgba(255, 255, 255, .14); }
@@ -300,7 +318,6 @@ a.cmain__big:hover { color: var(--grey-med); }
   .noms { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .nom { padding: 20px; }
   .creq__card { padding: 24px; }
-  .jgroup + .jgroup { margin-top: 64px; }
   .jgroup .jury__grid { row-gap: 32px; }
   .pgroup__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .ptile { height: 112px; padding: 16px; }
@@ -406,4 +423,18 @@ a.cmain__big:hover { color: var(--grey-med); }
   .wtools__row { flex-wrap: wrap; overflow: visible; row-gap: 8px; }
   .wtools__sep { display: none; }
   .wtools__row .chips { flex: 1 0 100%; width: 100%; overflow-x: auto; margin: 0 calc(-1 * var(--pad-x)); padding: 0 var(--pad-x); }
+}
+
+@media (max-width: 1180px) {
+  .jgroup { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .jgroup__name { position: static; }
+  .jgroup .jury__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) { .jgroup .jury__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .jgroup .jury__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+  .jmodal__body { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 64px 20px 40px; }
+  .jmodal__photo { width: 200px; }
+  .jmodal__name { font-size: 30px; }
+  .jmodal__role { font-size: 16px; }
 }
