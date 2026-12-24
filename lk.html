@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Личный кабинет — ADCR Awards 2027</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="style.css?v=202612221430">
-<link rel="stylesheet" href="lk.css?v=202612221430">
+<link rel="stylesheet" href="style.css?v=202612241000">
+<link rel="stylesheet" href="lk.css?v=202612241000">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body class="lk-page">
@@ -54,8 +54,7 @@
   <div class="container lk-head__row">
     <h1 class="lk-head__title">Личный кабинет участника</h1>
     <div class="lk-head__meta">
-      <span>name@studio.ru</span>
-      <a href="#" class="lk-head__out">Выйти</a>
+      <a href="#" class="lk-head__out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></svg>Выйти</a>
     </div>
   </div>
 </section>
@@ -261,16 +260,16 @@
   <section class="lk-screen" data-screen="profile" aria-labelledby="profileTitle">
     <div class="lk-screen__head"><h2 class="lk-h2" id="profileTitle">Профиль</h2></div>
     <form class="form form--grid" novalidate data-save>
-      <div class="field span2"><label class="field__label" for="p1">Контактное лицо *</label><input class="input" id="p1" value="Александра Смирнова"></div>
-      <div class="field"><label class="field__label" for="p2">Мобильный телефон *</label><input class="input" id="p2" type="tel" value="+7 (900) 000-00-00"></div>
-      <div class="field"><label class="field__label" for="p3">Рабочий телефон</label><input class="input" id="p3" type="tel"></div>
-      <div class="field span2"><label class="field__label" for="p5">Email *</label><input class="input" id="p5" type="email" value="name@studio.ru"></div>
-      <div class="field span2"><label class="field__label" for="p4">Мессенджер *</label><input class="input" id="p4" placeholder="Telegram, VK или MAX"><p class="field__hint">Оставьте быстрый контакт для связи (Telegram, VK, MAX).</p></div>
+      <div class="field span2"><label class="field__label" for="p1">Контактное лицо *</label><input class="input" id="p1" value="Александра Смирнова" required autocomplete="name"></div>
+      <div class="field"><label class="field__label" for="p2">Мобильный телефон *</label><input class="input" id="p2" type="tel" value="+7 (900) 000-00-00" required data-phone autocomplete="tel" placeholder="+7 (___) ___-__-__"></div>
+      <div class="field"><label class="field__label" for="p3">Рабочий телефон</label><input class="input" id="p3" type="tel" data-phone placeholder="+7 (___) ___-__-__"></div>
+      <div class="field span2"><label class="field__label" for="p5">Email *</label><input class="input" id="p5" type="email" value="name@studio.ru" required autocomplete="email"></div>
+      <div class="field span2"><label class="field__label" for="p4">Мессенджер *</label><input class="input" id="p4" placeholder="@username или ссылка" required data-messenger><p class="field__hint">Оставьте быстрый контакт для связи (Telegram, VK, MAX).</p></div>
       <div class="form__group span2">
         <h3 class="lk-h3">Смена пароля</h3>
         <div class="grid2">
-          <div class="field"><label class="field__label" for="p6">Новый пароль</label><input class="input" id="p6" type="password" autocomplete="new-password"></div>
-          <div class="field"><label class="field__label" for="p7">Повторите пароль</label><input class="input" id="p7" type="password" autocomplete="new-password"></div>
+          <div class="field"><label class="field__label" for="p6">Новый пароль</label><input class="input" id="p6" type="password" autocomplete="new-password" minlength="8"></div>
+          <div class="field"><label class="field__label" for="p7">Повторите пароль</label><input class="input" id="p7" type="password" autocomplete="new-password" data-same="p6"></div>
         </div>
       </div>
       <div class="form__actions span2"><span class="form__saved" hidden>Сохранено</span><button type="submit" class="btn btn--dark">Сохранить</button></div>
@@ -282,19 +281,19 @@
     <div class="lk-screen__head"><h2 class="lk-h2" id="companyTitle">Компания</h2></div>
     <form class="form form--grid" novalidate data-save id="companyForm">
       <div class="lk-alert span2"><span class="lk-alert__ico" aria-hidden="true">!</span><span>Заполняйте данные о компании* корректно. Они будут использованы для формирования счёт-оферты в разделе «Счета и оплата».<br><small>*Участникам блоков «Молодые креаторы» и «Студенты» заполнять эти поля не нужно.</small></span></div>
-      <div class="field span2"><label class="field__label" for="c1">Наименование компании / агентства *</label><input class="input" id="c1" value="Студия «Линия»"><p class="field__hint">Данное название будет использоваться Оргкомитетом в СМИ и в иных материалах.</p></div>
-      <div class="field span2"><label class="field__label" for="c2">Веб-сайт компании / агентства</label><input class="input" id="c2" type="url"></div>
-      <div class="field"><label class="field__label" for="c3">ИНН</label><input class="input" id="c3" inputmode="numeric"></div>
-      <div class="field"><label class="field__label" for="c4">КПП</label><input class="input" id="c4" inputmode="numeric"></div>
-      <div class="field span2"><label class="field__label" for="c5">Юридическое наименование компании / агентства *</label><input class="input" id="c5"></div>
-      <div class="field"><label class="field__label" for="c6">Страна *</label><input class="input" id="c6" value="Россия"></div>
-      <div class="field"><label class="field__label" for="c7">Город *</label><input class="input" id="c7"></div>
-      <div class="field span2"><label class="field__label" for="c8">Юридический адрес *</label><input class="input" id="c8"></div>
-      <div class="field span2"><label class="field__label" for="c9">Фактический адрес *</label><input class="input" id="c9"></div>
-      <div class="field"><label class="field__label" for="c10">БИК</label><input class="input" id="c10" inputmode="numeric"></div>
+      <div class="field span2"><label class="field__label" for="c1">Наименование компании / агентства *</label><input class="input" id="c1" value="Студия «Линия»" required><p class="field__hint">Данное название будет использоваться Оргкомитетом в СМИ и в иных материалах.</p></div>
+      <div class="field span2"><label class="field__label" for="c2">Веб-сайт компании / агентства</label><input class="input" id="c2" type="url" placeholder="https://"></div>
+      <div class="field"><label class="field__label" for="c3">ИНН</label><input class="input" id="c3" inputmode="numeric" data-digits="12" pattern="\d{10}|\d{12}" data-msg="ИНН — 10 цифр для юрлица или 12 для ИП"></div>
+      <div class="field"><label class="field__label" for="c4">КПП</label><input class="input" id="c4" inputmode="numeric" data-digits="9" pattern="\d{9}" data-msg="КПП — 9 цифр"></div>
+      <div class="field span2"><label class="field__label" for="c5">Юридическое наименование компании / агентства *</label><input class="input" id="c5" required></div>
+      <div class="field"><label class="field__label" for="c6">Страна *</label><input class="input" id="c6" required value="Россия"></div>
+      <div class="field"><label class="field__label" for="c7">Город *</label><input class="input" id="c7" required></div>
+      <div class="field span2"><label class="field__label" for="c8">Юридический адрес *</label><input class="input" id="c8" required></div>
+      <div class="field span2"><label class="field__label" for="c9">Фактический адрес *</label><input class="input" id="c9" required></div>
+      <div class="field"><label class="field__label" for="c10">БИК</label><input class="input" id="c10" inputmode="numeric" data-digits="9" pattern="\d{9}" data-msg="БИК — 9 цифр"></div>
       <div class="field"><label class="field__label" for="c11">Банк</label><input class="input" id="c11"></div>
-      <div class="field"><label class="field__label" for="c12">Корр. счёт</label><input class="input" id="c12" inputmode="numeric"></div>
-      <div class="field"><label class="field__label" for="c13">Расчётный счёт</label><input class="input" id="c13" inputmode="numeric"></div>
+      <div class="field"><label class="field__label" for="c12">Корр. счёт</label><input class="input" id="c12" inputmode="numeric" data-digits="20" pattern="\d{20}" data-msg="Корр. счёт — 20 цифр"></div>
+      <div class="field"><label class="field__label" for="c13">Расчётный счёт</label><input class="input" id="c13" inputmode="numeric" data-digits="20" pattern="\d{20}" data-msg="Расчётный счёт — 20 цифр"></div>
       <div class="form__actions span2"><span class="form__saved" hidden>Сохранено</span><button type="submit" class="btn btn--dark">Сохранить</button></div>
     </form>
   </section>
@@ -347,13 +346,13 @@
       <p class="lk-muted">Проверьте данные: они попадут в счёт-оферту. Изменения сохранятся и в разделе «Компания».</p>
       <div class="grid2">
         <div class="field span2"><label class="field__label" for="r5">Юридическое наименование *</label><input class="input" id="r5" data-req="c5" required></div>
-        <div class="field"><label class="field__label" for="r3">ИНН *</label><input class="input" id="r3" data-req="c3" inputmode="numeric" required pattern="\d{10}|\d{12}"></div>
-        <div class="field"><label class="field__label" for="r4">КПП</label><input class="input" id="r4" data-req="c4" inputmode="numeric" pattern="\d{9}"></div>
+        <div class="field"><label class="field__label" for="r3">ИНН *</label><input class="input" id="r3" data-digits="12" data-msg="ИНН — 10 цифр для юрлица или 12 для ИП" data-req="c3" inputmode="numeric" required pattern="\d{10}|\d{12}"></div>
+        <div class="field"><label class="field__label" for="r4">КПП</label><input class="input" id="r4" data-digits="9" data-msg="КПП — 9 цифр" data-req="c4" inputmode="numeric" pattern="\d{9}"></div>
         <div class="field span2"><label class="field__label" for="r8">Юридический адрес *</label><input class="input" id="r8" data-req="c8" required></div>
-        <div class="field"><label class="field__label" for="r10">БИК *</label><input class="input" id="r10" data-req="c10" inputmode="numeric" required pattern="\d{9}"></div>
+        <div class="field"><label class="field__label" for="r10">БИК *</label><input class="input" id="r10" data-digits="9" data-msg="БИК — 9 цифр" data-req="c10" inputmode="numeric" required pattern="\d{9}"></div>
         <div class="field"><label class="field__label" for="r11">Банк *</label><input class="input" id="r11" data-req="c11" required></div>
-        <div class="field"><label class="field__label" for="r13">Расчётный счёт *</label><input class="input" id="r13" data-req="c13" inputmode="numeric" required pattern="\d{20}"></div>
-        <div class="field"><label class="field__label" for="r12">Корр. счёт *</label><input class="input" id="r12" data-req="c12" inputmode="numeric" required pattern="\d{20}"></div>
+        <div class="field"><label class="field__label" for="r13">Расчётный счёт *</label><input class="input" id="r13" data-digits="20" data-msg="Расчётный счёт — 20 цифр" data-req="c13" inputmode="numeric" required pattern="\d{20}"></div>
+        <div class="field"><label class="field__label" for="r12">Корр. счёт *</label><input class="input" id="r12" data-digits="20" data-msg="Корр. счёт — 20 цифр" data-req="c12" inputmode="numeric" required pattern="\d{20}"></div>
       </div>
       <div class="form__actions"><button type="button" class="btn btn--line" id="reqCancel">Отмена</button><button type="submit" class="btn btn--dark">Сохранить реквизиты</button></div>
     </div>
@@ -391,6 +390,6 @@
   </div>
 </footer>
 
-<script src="lk.js?v=202612221430"></script>
+<script src="lk.js?v=202612241000"></script>
 </body>
 </html>

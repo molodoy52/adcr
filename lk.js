@@ -472,7 +472,7 @@
   var reqLast = null;
   function openReq() {
     reqLast = document.activeElement;
-    $$('#reqForm [data-req]').forEach(function (i) { i.value = data.company[i.getAttribute('data-req')] || ''; i.classList.remove('is-error'); });
+    $$('#reqForm [data-req]').forEach(function (i) { i.value = data.company[i.getAttribute('data-req')] || ''; i.classList.remove('is-error'); var er = i.parentNode.querySelector('.field__error'); if (er) er.hidden = true; });
     $('#reqModal').hidden = false; $('#r5').focus();
   }
   function closeReq() { $('#reqModal').hidden = true; if (reqLast) reqLast.focus(); }
@@ -483,13 +483,10 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#reqModal').hidden) closeReq(); });
   $('#reqForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    var bad = null;
-    $$('#reqForm [data-req]').forEach(function (i) { i.value = i.value.trim(); var err = !i.checkValidity(); i.classList.toggle('is-error', err); if (err && !bad) bad = i; });
-    if (bad) { bad.focus(); return; }
+    if (!validate($('#reqForm'))) return;
     $$('#reqForm [data-req]').forEach(function (i) { var k = i.getAttribute('data-req'); data.company[k] = i.value; var f = document.getElementById(k); if (f) f.value = i.value; });
     save(); closeReq(); renderBills();
   });
-  $('#reqForm').addEventListener('input', function (e) { e.target.classList.remove('is-error'); });
 
   $('#payDoneOk').addEventListener('click', function () { payState = null; renderBills(); });
 
@@ -506,6 +503,65 @@
   $('#preview').addEventListener('click', function (e) { if (e.target === this) closePreview(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#preview').hidden) closePreview(); });
 
+  /* ============================================================ проверка полей */
+  function fmtPhone(v) {
+    var d = v.replace(/\D/g, '');
+    if (!d) return '';
+    if (d[0] === '8') d = '7' + d.slice(1);
+    if (d[0] !== '7') d = '7' + d;
+    d = d.slice(0, 11);
+    var r = '+7';
+    if (d.length > 1) r += ' (' + d.slice(1, 4);
+    if (d.length >= 4) r += ')';
+    if (d.length > 4) r += ' ' + d.slice(4, 7);
+    if (d.length > 7) r += '-' + d.slice(7, 9);
+    if (d.length > 9) r += '-' + d.slice(9, 11);
+    return r;
+  }
+  /* на лету: в телефон и цифровые поля нельзя ввести буквы */
+  document.addEventListener('input', function (e) {
+    var i = e.target; if (!i.matches || !i.matches('.input')) return;
+    if (i.hasAttribute('data-phone')) i.value = fmtPhone(i.value);
+    var n = i.getAttribute('data-digits');
+    if (n) { var v = i.value.replace(/\D/g, '').slice(0, Number(n)); if (v !== i.value) i.value = v; }
+    if (i.classList.contains('is-error')) checkField(i);
+  });
+  document.addEventListener('focusout', function (e) {
+    var i = e.target; if (i.matches && i.matches('.input') && i.value) checkField(i);
+  });
+  function fieldError(i) {
+    var v = i.value.trim();
+    if (i.required && !v) return 'Заполните поле';
+    if (!v) return '';
+    if (i.hasAttribute('data-phone') && v.replace(/\D/g, '').length !== 11) return 'Введите номер полностью: +7 и 10 цифр';
+    if (i.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Проверьте адрес почты, например name@studio.ru';
+    if (i.type === 'url' && !/^https?:\/\/[^\s.]+\.\S{2,}/.test(v)) return 'Ссылка должна начинаться с https://';
+    if (i.hasAttribute('data-messenger') && !/^@[\w.]{3,}$|^\+?[\d\s()-]{10,}$|^(https?:\/\/)?(t\.me|vk\.com|vk\.ru|max\.ru)\/\S+$/i.test(v)) return 'Укажите @username, номер телефона или ссылку на профиль';
+    if (i.pattern && !new RegExp('^(?:' + i.pattern + ')$').test(v)) return i.getAttribute('data-msg') || 'Проверьте формат';
+    if (i.minLength > 0 && v.length < i.minLength) return 'Не короче ' + i.minLength + ' символов';
+    var same = i.getAttribute('data-same');
+    if (same && v !== document.getElementById(same).value) return 'Пароли не совпадают';
+    return '';
+  }
+  function checkField(i) {
+    var msg = fieldError(i), field = i.closest('.field'), el = field && field.querySelector('.field__error');
+    i.classList.toggle('is-error', !!msg); i.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (field) {
+      if (msg && !el) {
+        el = document.createElement('p'); el.className = 'field__error'; el.id = i.id + '-err'; el.setAttribute('role', 'alert');
+        i.insertAdjacentElement('afterend', el); i.setAttribute('aria-describedby', el.id);
+      }
+      if (el) { el.textContent = msg; el.hidden = !msg; }
+    }
+    return !msg;
+  }
+  function validate(f) {
+    var first = null;
+    $$('.input', f).forEach(function (i) { if (i.offsetParent === null) return; if (!checkField(i) && !first) first = i; });
+    if (first) first.focus();
+    return !first;
+  }
+
   /* ============================================================ профиль, компания, клубы и ассоциации */
   Object.keys(data.company).forEach(function (k) { var f = document.getElementById(k); if (f) f.value = data.company[k]; });
   var assocBoxes = $$('#assocForm input[type=checkbox]');
@@ -513,6 +569,7 @@
   $$('form[data-save]').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (!validate(f)) return;
       if (f.id === 'assocForm') data.assoc = assocBoxes.map(function (b, i) { return b.checked ? i : -1; }).filter(function (i) { return i >= 0; });
       if (f.contains($('#p4'))) data.messenger = $('#p4').value.trim();
       if (f.id === 'companyForm') $$('#companyForm input').forEach(function (i) { data.company[i.id] = i.value.trim(); });
