@@ -1547,8 +1547,8 @@ body.rv-lock { overflow: hidden; }
 @media (max-width: 720px) {
   .wmodal { padding: 0; align-items: stretch; }
   .wmodal__dialog { width: 100%; max-height: none; height: 100%; }
-  .jmodal__body { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 64px 20px 40px; }
-  .jmodal__photo { width: 200px; }
+  .jmodal__body { display: flex; flex-direction: column; gap: 24px; padding: 64px 20px 40px; }
+  .jmodal__photo { flex: none; width: 200px; height: 200px; }
   .jmodal__name { font-size: 30px; }
   .jmodal__role { font-size: 16px; }
 }
