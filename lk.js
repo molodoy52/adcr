@@ -36,6 +36,68 @@
     b.style.setProperty('--mx', (e.clientX - r.left) + 'px');
     b.style.setProperty('--my', (e.clientY - r.top) + 'px');
   });
+  /* волны в шапке, как на внутренних страницах (тот же шейдер, что в app.js) */
+Array.prototype.forEach.call(document.querySelectorAll('.phero__waves'), function (cv) {
+  'use strict';
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var gl = null;
+  try { gl = cv.getContext('webgl', { antialias: false, depth: false, stencil: false, alpha: false, powerPreference: 'low-power' }); } catch (e) {}
+  if (!gl) return;
+  var FS = [
+    'precision mediump float;',
+    'uniform vec2 r; uniform float t; uniform vec2 sd;',
+    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+    'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
+    '  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
+    'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}',
+    'void main(){',
+    '  vec2 uv=gl_FragCoord.xy/r.y*1.6+sd;',
+    '  vec2 q=vec2(fbm(uv*1.4+t*.035),fbm(uv*1.4+vec2(5.2,1.3)-t*.03));',
+    '  float f=fbm(uv*1.25+2.1*q+t*.02);',
+    '  float ln=smoothstep(.94,1.,abs(sin(f*34.)));',
+    '  float c=pow(f,3.3)*1.15+ln*.26*smoothstep(.3,.8,f);',
+    '  vec2 s=gl_FragCoord.xy/r;',
+    '  c*=mix(.45,1.,smoothstep(.1,.9,s.x));',
+    '  c*=.36;',
+    '  c+=(h(gl_FragCoord.xy+fract(t))-.5)*.02;',
+    '  gl_FragColor=vec4(vec3(.078+max(c,0.)),1.);',
+    '}'
+  ].join('\n');
+  function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; }
+  var vs = sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'), fs = sh(gl.FRAGMENT_SHADER, FS);
+  if (!vs || !fs) return;
+  var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  var uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't'), uS = gl.getUniformLocation(pr, 'sd');
+  /* у каждой страницы и категории свой участок рельефа */
+  var seed = parseFloat(cv.getAttribute('data-seed')) || 0;
+  gl.uniform2f(uS, seed * 3.7, seed * 2.3);
+  var W = 0, H = 0, visible = false, raf = 0, t0 = performance.now();
+  function resize() {
+    var r = cv.getBoundingClientRect();
+    W = Math.max(2, Math.round(r.width * .6)); H = Math.max(2, Math.round(r.height * .6));
+    cv.width = W; cv.height = H; gl.viewport(0, 0, W, H);
+  }
+  function frame(now) {
+    raf = 0;
+    if (!visible) return;
+    gl.uniform2f(uR, W, H); gl.uniform1f(uT, (now - t0) / 1000 + 40);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    raf = requestAnimationFrame(frame);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
+  new IntersectionObserver(function (es) {
+    visible = es[0].isIntersecting;
+    if (visible && !raf) raf = requestAnimationFrame(frame);
+  }).observe(cv);
+});
+
   if (!$('#lk')) return;
 
   /* ============================================================ справочники */

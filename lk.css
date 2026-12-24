@@ -330,3 +330,8 @@ select.input { appearance: none; padding-right: 44px; background: var(--white) u
 /* кнопка выхода в шапке кабинета */
 .lk-head__out { display: inline-flex; align-items: center; gap: 8px; font-family: var(--text); font-size: 14px; font-weight: 500; letter-spacing: 0; text-decoration: none; padding: 8px 16px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; transition: background-color .25s var(--ease), color .25s var(--ease); }
 .lk-head__out:hover { background: var(--white); color: var(--black); }
+
+/* волны в шапке кабинета, как на внутренних страницах */
+.lk-head { position: relative; z-index: 0; overflow: clip; background: var(--ink); }
+.lk-head .phero__waves { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; pointer-events: none; }
+.lk-head::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20, 20, 20, .7) 0%, rgba(20, 20, 20, 0) 60%); pointer-events: none; }
