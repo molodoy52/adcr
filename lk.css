@@ -23,7 +23,6 @@
 .lk-head__title { font-family: var(--sans); font-weight: 700; font-size: 64px; line-height: 1.1; letter-spacing: -.02em; }
 .lk-head__meta { display: flex; gap: 24px; align-items: center; font-family: var(--mono); font-size: 12px; letter-spacing: .02em; color: var(--grey-med); white-space: nowrap; }
 .lk-head__out { color: var(--white); text-decoration: underline; text-underline-offset: 2px; }
-.nav__user.is-active { background: var(--white); color: var(--black); border-color: var(--white); }
 
 /* ------------------------------------------------------------------ меню разделов */
 .lk-tabs { position: sticky; top: 81px; z-index: 20; background: var(--white); border-bottom: 1px solid rgba(20,20,20,.12); }
