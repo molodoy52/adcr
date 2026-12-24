@@ -336,3 +336,25 @@
   window.addEventListener('resize', set);
   if (window.ResizeObserver) new ResizeObserver(set).observe(nav);
 })();
+
+/* ------------------------------------------------------------ Стоимость: подсветка текущего (или ближайшего) периода по дате */
+(function () {
+  'use strict';
+  var lists = document.querySelectorAll('.psteps');
+  if (!lists.length) return;
+  var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  function d(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  Array.prototype.forEach.call(lists, function (ol) {
+    var steps = Array.prototype.slice.call(ol.children), marked = false;
+    steps.forEach(function (li) {
+      var a = d(li.dataset.from), z = d(li.dataset.to);
+      if (today > z) li.classList.add('is-past');
+      else if (today >= a && !marked) { li.classList.add('is-now'); marked = true; }
+    });
+    if (!marked) {
+      var next = steps.filter(function (li) { return d(li.dataset.from) > today; })[0];
+      if (next) { var a = d(next.dataset.from); next.classList.add('is-next'); next.querySelector('.pstep__badge').setAttribute('data-label', 'Старт ' + a.getDate() + ' ' + MONTHS[a.getMonth()]); }
+    }
+  });
+})();
