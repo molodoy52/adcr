@@ -323,3 +323,10 @@ select.input { appearance: none; padding-right: 44px; background: var(--white) u
 .work__pay { height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--black); font-weight: 600; }
 .work__pay::before { width: 7px; height: 7px; }
 .work__pay.is-paid { color: var(--paid); background: var(--paid-bg); border-color: var(--paid-bg); font-weight: 600; }
+
+/* ошибки в полях */
+.field__error { font-size: 13px; line-height: 1.4; color: #C62828; }
+.input.is-error, .input.is-error:focus { border-color: #C62828; }
+/* кнопка выхода в шапке кабинета */
+.lk-head__out { display: inline-flex; align-items: center; gap: 8px; font-family: var(--text); font-size: 14px; font-weight: 500; letter-spacing: 0; text-decoration: none; padding: 8px 16px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; transition: background-color .25s var(--ease), color .25s var(--ease); }
+.lk-head__out:hover { background: var(--white); color: var(--black); }
