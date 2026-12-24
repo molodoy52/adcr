@@ -209,7 +209,7 @@
       '  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
       'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}',
       'void main(){',
-      '  vec2 uv=gl_FragCoord.xy/r.y;',
+      '  vec2 uv=gl_FragCoord.xy/min(r.x,r.y);',                       /* на портретных экранах тот же масштаб рельефа */
       '  vec2 q=vec2(fbm(uv*1.4+t*.035),fbm(uv*1.4+vec2(5.2,1.3)-t*.03));',
       '  float f=fbm(uv*1.25+2.1*q+t*.02);',
       '  float ln=smoothstep(.94,1.,abs(sin(f*34.)));',               /* тонкие линии рельефа */
