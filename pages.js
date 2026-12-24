@@ -358,3 +358,16 @@
     }
   });
 })();
+
+/* «Показать всех / ещё» — лица клуба, блог */
+(function () {
+  document.querySelectorAll('[data-more]').forEach(function (b) {
+    var list = b.parentElement.querySelector('[data-more-list]') || b.closest('.container').querySelector('[data-more-list]');
+    if (!list) return;
+    if (!list.querySelector('[data-more-item][hidden]')) { b.hidden = true; return; }
+    b.addEventListener('click', function () {
+      list.querySelectorAll('[data-more-item][hidden]').forEach(function (e) { e.hidden = false; });
+      b.hidden = true;
+    });
+  });
+})();
