@@ -483,3 +483,50 @@ a.cmain__big:hover { color: var(--grey-med); }
   .pcta__act { width: 100%; }
   .pcta__act .stage__buttons { flex-direction: column; align-items: stretch; }
 }
+
+/* ------------------------------------------------------------------ категории: блоки карточками, категории слева, номинации справа */
+.ctabs--cards { position: static; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 0; margin: 0 0 56px; background: none; }
+.ctab { position: relative; z-index: 0; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 200px; padding: 24px; border: 0; background: #F4F4F4; color: var(--black); text-align: left; font: inherit; cursor: pointer; transition: background-color var(--hover-duration) var(--ease), color var(--hover-duration) var(--ease); }
+.ctab .cbanner__waves { opacity: 0; transition: opacity .4s var(--ease); }
+.ctab:hover { background: #E9E9E9; }
+.ctab.is-on { background: var(--ink); color: var(--white); }
+.ctab.is-on .cbanner__waves { opacity: 1; }
+.ctab__icon { width: 56px; height: 56px; margin-bottom: auto; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--black); }
+.ctab.is-on .ctab__icon { background: transparent; border: 1px solid rgba(255, 255, 255, .3); }
+.ctab__icon img { width: 28px; height: 28px; }
+.ctab__name { margin-top: 32px; font-family: var(--sans); font-weight: 700; font-size: 26px; line-height: 1.1; letter-spacing: -.02em; }
+.ctab__text { font-size: 14px; line-height: 1.4; color: var(--grey); }
+.ctab.is-on .ctab__text { color: rgba(255, 255, 255, .7); }
+.ctab:focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
+.cpanel .pnote { margin: 0 0 8px; }
+.ccat { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 48px; padding: 40px 0 48px; border-top: 1px solid rgba(20, 20, 20, .14); }
+.ccat__head { align-self: start; position: sticky; top: calc(var(--nav-h, 81px) + 24px); }
+.ccat__title { font-family: var(--sans); font-weight: 700; font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
+.ccat__lead { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--grey); }
+.ccat__noms > .nacc:first-child { border-top: 0; }
+.ccat__noms > .nacc:last-child { border-bottom: 0; }
+.nacc .acc__head { padding: 20px 24px; }
+.nacc__t { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.nacc .acc__title { font-size: 20px; }
+.nacc .nom__en { transition: color .2s ease; }
+.nacc .acc__head:hover .nom__en { color: var(--grey-med); }
+.nacc .acc__body { padding: 0 24px 28px; }
+.nacc .rich { font-size: 15px; }
+@media (max-width: 1180px) {
+  .ctabs--cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ccat { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .ccat__head { position: static; }
+}
+@media (max-width: 720px) {
+  .ctabs--cards { gap: 8px; margin-bottom: 32px; }
+  .ctab { min-height: 0; padding: 16px; }
+  .ctab__icon { width: 40px; height: 40px; }
+  .ctab__icon img { width: 20px; height: 20px; }
+  .ctab__name { margin-top: 16px; font-size: 18px; }
+  .ctab__text { display: none; }
+  .ccat { padding: 28px 0 24px; }
+  .ccat__title { font-size: 22px; }
+  .nacc .acc__head { padding: 16px 12px; }
+  .nacc .acc__title { font-size: 17px; }
+  .nacc .acc__body { padding: 0 12px 20px; }
+}
