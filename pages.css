@@ -598,3 +598,4 @@ a.cmain__big:hover { color: var(--grey-med); }
   .post__rich h2 { font-size: 22px; }
   .cmore, .bmore .cmore { width: 100%; margin-top: 40px; }
 }
+@media (max-width: 420px) { .page-about .phero__title { font-size: 36px; } }
