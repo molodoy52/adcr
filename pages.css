@@ -477,3 +477,9 @@ a.cmain__big:hover { color: var(--grey-med); }
   .psub2, .pincl__title { font-size: 26px; }
   .pincl__list { grid-template-columns: minmax(0, 1fr); }
 }
+.pcta--waves { position: relative; z-index: 0; overflow: hidden; }
+.pcta__act { flex: none; display: flex; flex-direction: column; gap: 20px; }
+@media (max-width: 720px) {
+  .pcta__act { width: 100%; }
+  .pcta__act .stage__buttons { flex-direction: column; align-items: stretch; }
+}
