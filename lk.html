@@ -6,7 +6,7 @@
 <title>Личный кабинет — ADCR Awards 2027</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="style.css?v=202612241454">
-<link rel="stylesheet" href="lk.css?v=202612241505">
+<link rel="stylesheet" href="lk.css?v=202612251200">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body class="lk-page">
@@ -116,13 +116,13 @@
       </div>
 
       <div class="field" data-only="rd"><label class="field__label" for="fCompany">Наименование компании / агентства *</label><input class="input" id="fCompany" value="Студия «Линия»"><p class="field__hint field__hint--strong">Данное название будет использоваться ОргКомитетом в СМИ и иных материалах. <u>Исправлению после загрузки работы не подлежит.</u></p></div>
-      <div class="field" data-only="mk"><label class="field__label" for="fAuthor">Наименование исполнителя *</label><input class="input" id="fAuthor" placeholder="Имя и фамилия"><p class="field__hint field__hint--strong">Указывайте имя и фамилию в том виде, в котором они должны быть указаны на дипломе. Данные будут использованы ОргКомитетом при подготовке дипломов, публикаций в СМИ и иных материалов. <u>Исправлению после загрузки работы не подлежит.</u></p></div>
+      <div class="field" data-only="mk" id="fAuthorWrap"><label class="field__label" for="fAuthor">Наименование участника *</label><textarea class="input" id="fAuthor" rows="3" placeholder="Имя Фамилия&#10;Имя Фамилия"></textarea><p class="field__hint field__hint--strong">Каждая строка = 1 человек. Данное название будет использоваться ОргКомитетом в СМИ и иных материалах. <u>Исправлению после загрузки работы не подлежит.</u></p></div>
       <div class="field"><label class="field__label" for="fTitle">Название работы *</label><input class="input" id="fTitle"><p class="field__hint">Данное название будет использоваться ОргКомитетом в СМИ и иных материалах.</p></div>
       <div class="field" data-only="rd"><label class="field__label" for="fClient">Название компании клиента / бренда *</label><input class="input" id="fClient"><p class="field__hint">Если исполнитель и клиент совпадают, то заявка должна заполняться от третьего лица. Представьте, что кейс был сделан для вас какой-то другой компанией.</p></div>
       <div class="field"><span class="field__label">Период реализации: с 1 марта 2026 г. по август 2027 г. *</span><div class="field__pair"><input class="input" placeholder="дд.мм.гг" aria-label="Начало"><input class="input" placeholder="дд.мм.гг" aria-label="Окончание"></div></div>
       <div class="grid2" data-only="rd">
         <div class="field"><label class="field__label" for="fAccepted">Принято клиентом *</label><select class="input" id="fAccepted"><option>— выбрать —</option><option>Да</option><option>Нет</option></select></div>
-        <div class="field"><label class="field__label" for="fRegion">Региональный участник *</label><select class="input" id="fRegion"><option>— выбрать —</option><option>Да</option><option>Нет</option></select></div>
+        <div class="field"><span class="field__label field__label--tip"><label for="fRegion">Региональный участник *</label><span class="tip" tabindex="0" aria-describedby="tipRegion">?<span class="tip__text" role="tooltip" id="tipRegion">Региональный участник — это агентство / компания, ведущая деятельность которого происходит в рамках одного или нескольких регионов России. Агентства / компании из Москвы и/или имеющие представительство в Москве являются федеральными.</span></span></span><select class="input" id="fRegion"><option>— выбрать —</option><option>Да</option><option>Нет</option></select></div>
       </div>
 
       <div class="lk-tip"><span class="lk-tip__ico" aria-hidden="true">i</span>ОргКомитет Конкурса рекомендует адаптировать текст под каждую заявку отдельно, так как это помогает лучше расставить акценты в зависимости от выбранной номинации.</div>
@@ -143,7 +143,7 @@
         <div class="field"><label class="field__label" for="fCurator">Куратор</label><input class="input" id="fCurator" placeholder="ФИО"></div>
       </div>
 
-      <div class="form__group">
+      <div class="form__group" id="teamGroup">
         <h3 class="lk-h3" id="teamTitle">Состав креативной команды</h3>
         <div class="field field--count" data-only="mk"><label class="field__label" for="fCount">Количество участников команды *</label><input class="input" id="fCount" type="number" min="1" max="50" value="1" inputmode="numeric"><p class="field__hint">Укажите общее количество участников команды, включая себя. При индивидуальной подаче заявки укажите «1».</p></div>
         <div class="team" id="team"></div>
@@ -260,6 +260,15 @@
   <!-- ===================================== Профиль -->
   <section class="lk-screen" data-screen="profile" aria-labelledby="profileTitle">
     <div class="lk-screen__head"><h2 class="lk-h2" id="profileTitle">Профиль</h2></div>
+    <aside class="adpass" id="adpassBanner" aria-label="ADPASS ID" hidden>
+      <svg viewBox="0 0 118.4 37.4" width="104" height="33" class="adpass__logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" transform="translate(-36.0852 -5.3334)"><path d="M115.561 42.6667C112.148 42.6667 110.607 41.2599 110.607 37.202V29.8435H114.625V37.202C114.625 38.3923 115.066 38.8793 116.112 38.8793H116.993C117.984 38.8793 118.424 38.3923 118.424 37.202V27.6252C118.424 26.2184 117.929 25.7314 116.772 25.7314H115.561C111.928 25.7314 110.441 24.3247 110.441 20.5372V10.7981C110.441 6.74014 112.093 5.33337 115.341 5.33337H117.378C120.626 5.33337 122.278 6.74014 122.278 10.7981V17.9401H118.204V10.8522C118.204 9.60777 117.818 9.12082 116.827 9.12082H116.002C115.011 9.12082 114.57 9.60777 114.57 10.8522V20.1044C114.57 21.5112 115.066 21.944 116.222 21.944H117.433C121.122 21.944 122.553 23.4049 122.553 27.1923V37.202C122.553 41.2599 120.901 42.6667 117.708 42.6667H115.561Z"/><path d="M100.778 42.6667C97.3643 42.6667 95.8229 41.2599 95.8229 37.202V29.8435H99.8417V37.202C99.8417 38.3923 100.282 38.8793 101.328 38.8793H102.209C103.2 38.8793 103.64 38.3923 103.64 37.202V27.6252C103.64 26.2184 103.145 25.7314 101.989 25.7314H100.778C97.1441 25.7314 95.6577 24.3247 95.6577 20.5372V10.7981C95.6577 6.74014 97.3093 5.33337 100.557 5.33337H102.594C105.842 5.33337 107.494 6.74014 107.494 10.7981V17.9401H103.42V10.8522C103.42 9.60777 103.035 9.12082 102.044 9.12082H101.218C100.227 9.12082 99.7866 9.60777 99.7866 10.8522V20.1044C99.7866 21.5112 100.282 21.944 101.438 21.944H102.649C106.338 21.944 107.769 23.4049 107.769 27.1923V37.202C107.769 41.2599 106.118 42.6667 102.925 42.6667H100.778Z"/><path d="M80.6543 42.3962L82.3609 5.60388H91.4996L93.2062 42.3962H89.1323L88.6369 30.9797H85.1686L84.7282 42.3962H80.6543ZM85.3337 27.2464H88.4717L87.756 9.33722H86.0494L85.3337 27.2464Z"/><path d="M66.5811 42.3962V5.60388H73.4075C76.8758 5.60388 78.5274 7.22707 78.5274 10.7981V23.1343C78.5274 26.7053 76.8758 28.3285 73.4075 28.3285H70.71V42.3962H66.5811ZM70.71 24.5411H72.802C73.903 24.5411 74.3985 24.0541 74.3985 22.7015V11.2309C74.3985 9.82417 73.903 9.39132 72.802 9.39132H70.71V24.5411Z"/><path d="M51.4739 42.3962V5.60388H58.5756C61.8237 5.60388 63.4753 7.01064 63.4753 11.0686V36.9314C63.4753 40.9894 61.8237 42.3962 58.5756 42.3962H51.4739ZM55.6028 38.6087H57.6397C58.7958 38.6087 59.3463 38.1218 59.3463 36.715V11.285C59.3463 9.87828 58.7958 9.39132 57.6397 9.39132H55.6028V38.6087Z"/><path d="M36.0852 42.3962L37.7918 5.60388H46.9305L48.6371 42.3962H44.5632L44.0678 30.9797H40.5995L40.1591 42.3962H36.0852ZM40.7646 27.2464H43.9026L43.1869 9.33722H41.4803L40.7646 27.2464Z"/></g><rect x="93.5" y="0" width="24.9" height="37.4" rx="5" fill="#0057FF"/><g fill="#FFFFFF" transform="translate(-.65 0)"><rect x="101" y="8.55" width="2.3" height="20.25"/><path transform="translate(105.5 8.55) scale(.55) translate(-51.4739 -5.6039)" d="M51.4739 42.3962V5.60388H58.5756C61.8237 5.60388 63.4753 7.01064 63.4753 11.0686V36.9314C63.4753 40.9894 61.8237 42.3962 58.5756 42.3962H51.4739ZM55.6028 38.6087H57.6397C58.7958 38.6087 59.3463 38.1218 59.3463 36.715V11.285C59.3463 9.87828 58.7958 9.39132 57.6397 9.39132H55.6028V38.6087Z"/></g></svg>
+      <div class="adpass__body">
+        <p class="adpass__title">Ваш ADPASS ID: <button type="button" class="adpass__id" id="adpassId" title="Скопировать ID">104&nbsp;527</button></p>
+        <p class="adpass__text">Единый профиль участника экосистемы ADPASS. По этому номеру вас можно найти, а данные профиля подтянутся в другие проекты ADPASS.</p>
+      </div>
+      <a class="btn btn--white btn--sm adpass__btn" href="https://id.adpass.ru/" target="_blank" rel="noopener">Открыть профиль</a>
+      <button type="button" class="adpass__close" id="adpassClose" aria-label="Скрыть баннер ADPASS ID">×</button>
+    </aside>
     <form class="form form--grid" novalidate data-save>
       <div class="field span2"><label class="field__label" for="p1">Контактное лицо *</label><input class="input" id="p1" value="Александра Смирнова" required autocomplete="name"></div>
       <div class="field"><label class="field__label" for="p2">Мобильный телефон *</label><input class="input" id="p2" type="tel" value="+7 (900) 000-00-00" required data-phone autocomplete="tel" placeholder="+7 (___) ___-__-__"></div>
@@ -391,6 +400,6 @@
   </div>
 </footer>
 
-<script src="lk.js?v=202612241505"></script>
+<script src="lk.js?v=202612251200"></script>
 </body>
 </html>

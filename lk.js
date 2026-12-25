@@ -165,7 +165,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.phero__waves'), functio
 
   /* ============================================================ роутинг по разделам */
   var SCREENS = ['works', 'submit', 'done', 'bills', 'profile', 'company', 'associations', 'voting'];
-  var form = null, current = null, skipNext = false;
+  var form = null, current = null, skipNext = false, teamHome = null;
 
   function go(name, keepForm) {
     if (SCREENS.indexOf(name) < 0) name = 'works';
@@ -197,6 +197,15 @@ Array.prototype.forEach.call(document.querySelectorAll('.phero__waves'), functio
     if (current === 'done') renderDone();
     if (current === 'bills') renderBills();
   }
+
+  /* баннер ADPASS ID в профиле: скрывается крестиком, ID копируется по клику */
+  $('#adpassBanner').hidden = !!data.adpassHidden;
+  $('#adpassClose').addEventListener('click', function () { data.adpassHidden = true; save(); $('#adpassBanner').hidden = true; });
+  $('#adpassId').addEventListener('click', function () {
+    var b = this, id = b.textContent.replace(/\D/g, '');
+    var done = function () { b.classList.add('is-copied'); b.setAttribute('data-done', 'Скопировано'); setTimeout(function () { b.classList.remove('is-copied'); }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(id).then(done, done); else done();
+  });
 
   /* напоминание о новом обязательном поле «Мессенджер» (для старых пользователей) */
   $('#msgRemindClose').addEventListener('click', function () { data.msgDismissed = true; save(); render(); });
@@ -408,6 +417,11 @@ Array.prototype.forEach.call(document.querySelectorAll('.phero__waves'), functio
     var f = $('#workForm'), mode = c.rd ? 'rd' : 'mk';
     $$('[data-only]', f).forEach(function (el) { el.hidden = el.getAttribute('data-only') !== mode; });
     $$('.member', f).forEach(function (m) { m.classList.toggle('member--mk', !c.rd); });
+    /* у МКиС количество участников и команда идут сразу после «Наименования участника» */
+    var tg = $('#teamGroup');
+    if (!teamHome) { teamHome = document.createComment('team'); tg.parentNode.insertBefore(teamHome, tg); }
+    if (!c.rd) $('#fAuthorWrap').insertAdjacentElement('afterend', tg);
+    else teamHome.parentNode.insertBefore(tg, teamHome.nextSibling);
     var sub = $('#fSub');
     sub.innerHTML = c.subs.map(function (s, i) { return '<option value="' + i + '">' + esc(s.name) + '</option>'; }).join('');
     sub.value = String(form.sub);
