@@ -599,3 +599,17 @@ a.cmain__big:hover { color: var(--grey-med); }
   .cmore, .bmore .cmore { width: 100%; margin-top: 40px; }
 }
 @media (max-width: 420px) { .page-about .phero__title { font-size: 36px; } }
+
+/* Блог: поп-ап подписки */
+.subpop { position: fixed; right: 24px; bottom: 24px; z-index: 900; width: min(360px, calc(100vw - 32px)); padding: 28px 24px 24px; background: var(--ink); color: var(--white); box-shadow: 0 12px 40px rgba(0, 0, 0, .25); opacity: 0; transform: translateY(16px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.subpop[hidden] { display: none; }
+.subpop.is-on { opacity: 1; transform: none; }
+.subpop__title { padding-right: 32px; font-family: var(--sans); font-weight: 700; font-size: 22px; line-height: 1.2; letter-spacing: -.02em; }
+.subpop__text { margin: 10px 0 20px; font-size: 14px; line-height: 1.45; color: var(--grey-med); }
+.subpop__close { position: absolute; right: 12px; top: 12px; width: 32px; height: 32px; border: 0; background: none; cursor: pointer; }
+.subpop__close span { position: absolute; left: 8px; top: 15px; width: 16px; height: 1.5px; background: var(--white); transform: rotate(45deg); }
+.subpop__close span + span { transform: rotate(-45deg); }
+.subpop__close:hover span { background: var(--grey-med); }
+@media (max-width: 767px) { .subpop { right: 16px; bottom: 16px; } }
+/* Стоимость: даты крупнее */
+.pstep__dates { margin-top: 8px; font-family: var(--sans); font-weight: 500; font-size: 20px; line-height: 1.25; letter-spacing: -.01em; color: inherit; }
