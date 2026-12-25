@@ -338,9 +338,11 @@ select.input { appearance: none; padding-right: 44px; background: var(--white) u
 /* баннер ADPASS ID */
 .adpass { position: relative; display: flex; align-items: center; gap: 32px; max-width: 980px; padding: 24px 64px 24px 32px; margin-bottom: 40px; background: #0057FF; color: var(--white); }
 .adpass__logo { flex: none; color: var(--white); }
+.adpass__logo .brand-logo__id { fill: #B5FF57; }
 .adpass__body { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .adpass__title { font-family: var(--sans); font-weight: 500; font-size: 20px; line-height: 1.2; letter-spacing: -.01em; }
-.adpass__id { position: relative; display: inline-flex; align-items: center; height: 30px; padding: 0 12px; margin-left: 4px; border: 0; border-radius: 999px; background: #B5FF57; color: #141414; font: 600 16px/1 var(--mono); cursor: copy; }
+.adpass__id { position: relative; padding: 0; margin-left: 4px; border: 0; background: none; color: #B5FF57; font: 600 20px/1.2 var(--mono); cursor: copy; }
+.adpass__id:hover { text-decoration: underline; text-underline-offset: 4px; }
 .adpass__id.is-copied::after { content: attr(data-done); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); padding: 4px 8px; border-radius: 6px; background: #141414; color: var(--white); font: 400 12px/1.2 var(--text); white-space: nowrap; }
 .adpass__text { font-size: 14px; line-height: 1.4; color: rgba(255,255,255,.82); }
 .adpass__btn { flex: none; }
