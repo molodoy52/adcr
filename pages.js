@@ -371,3 +371,25 @@
     });
   });
 })();
+
+/* Блог: поп-ап «Подпишитесь на новости» — после прокрутки трети страницы или 15 с; закрыли — не показываем 14 дней */
+(function () {
+  var el = document.getElementById('subpop');
+  if (!el) return;
+  document.body.appendChild(el);
+  var K = 'adcrSubpop', shown = false;
+  try { if (Date.now() - (+localStorage.getItem(K) || 0) < 14 * 864e5) return; } catch (e) {}
+  function show() {
+    if (shown) return; shown = true;
+    el.hidden = false; requestAnimationFrame(function () { el.classList.add('is-on'); });
+    window.removeEventListener('scroll', onScroll);
+  }
+  function onScroll() { if (scrollY > (document.documentElement.scrollHeight - innerHeight) / 3) show(); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  setTimeout(show, 15000);
+  el.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-subpop-close]')) return;
+    try { localStorage.setItem(K, Date.now()); } catch (e2) {}
+    el.classList.remove('is-on'); setTimeout(function () { el.hidden = true; }, 300);
+  });
+})();
