@@ -334,3 +334,26 @@ select.input { appearance: none; padding-right: 44px; background: var(--white) u
 .lk-head { position: relative; z-index: 0; overflow: clip; background: var(--ink); }
 .lk-head .phero__waves { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; pointer-events: none; }
 .lk-head::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20, 20, 20, .7) 0%, rgba(20, 20, 20, 0) 60%); pointer-events: none; }
+
+/* баннер ADPASS ID */
+.adpass { position: relative; display: flex; align-items: center; gap: 32px; max-width: 980px; padding: 24px 64px 24px 32px; margin-bottom: 40px; background: #0057FF; color: var(--white); }
+.adpass__logo { flex: none; color: var(--white); }
+.adpass__body { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.adpass__title { font-family: var(--sans); font-weight: 500; font-size: 20px; line-height: 1.2; letter-spacing: -.01em; }
+.adpass__id { position: relative; display: inline-flex; align-items: center; height: 30px; padding: 0 12px; margin-left: 4px; border: 0; border-radius: 999px; background: #B5FF57; color: #141414; font: 600 16px/1 var(--mono); cursor: copy; }
+.adpass__id.is-copied::after { content: attr(data-done); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); padding: 4px 8px; border-radius: 6px; background: #141414; color: var(--white); font: 400 12px/1.2 var(--text); white-space: nowrap; }
+.adpass__text { font-size: 14px; line-height: 1.4; color: rgba(255,255,255,.82); }
+.adpass__btn { flex: none; }
+.adpass__close { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--white); font-size: 22px; line-height: 1; cursor: pointer; }
+.adpass__close:hover { background: rgba(255,255,255,.16); }
+@media (max-width: 720px) {
+  .adpass { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 20px; margin: 0 calc(var(--pad-x) * -1) 32px; }
+  .adpass__btn { align-self: stretch; }
+}
+
+/* подсказка «?» у поля */
+.field__label--tip { display: flex; align-items: center; gap: 8px; }
+.tip { position: relative; flex: none; width: 18px; height: 18px; display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; font: 500 11px/1 var(--mono); cursor: help; }
+.tip__text { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 5; width: 320px; padding: 12px 14px; transform: translateX(-50%); background: var(--ink); color: var(--white); font: 400 13px/1.45 var(--text); opacity: 0; visibility: hidden; transition: opacity .2s var(--ease), visibility 0s linear .2s; pointer-events: none; }
+.tip:hover .tip__text, .tip:focus .tip__text { opacity: 1; visibility: visible; transition: opacity .2s var(--ease); }
+@media (max-width: 720px) { .tip__text { left: auto; right: -12px; transform: none; width: min(300px, 80vw); } }
